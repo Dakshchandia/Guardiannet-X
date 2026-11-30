@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary":"#402d00","tertiary":"#ffd785","on-primary":"#00363e","on-background":"#dae2fd","on-tertiary-fixed":"#261a00","on-tertiary-container":"#654a00","surface-container-low":"#131b2e","on-secondary-fixed":"#002114","tertiary-fixed-dim":"#f9bd22","on-primary-fixed-variant":"#004e5a","on-tertiary-fixed-variant":"#5c4300","surface-bright":"#31394d","primary-fixed":"#a2eeff","inverse-primary":"#006877","outline":"#859397","surface-dim":"#0b1326","secondary-fixed":"#68fcbf","on-primary-fixed":"#001f25","surface-variant":"#2d3449","primary-container":"#22d3ee","secondary":"#45dfa4","surface":"#0b1326","secondary-fixed-dim":"#45dfa4","tertiary-container":"#f2b719","error-container":"#93000a","secondary-container":"#00bd85","surface-container":"#171f33","on-error":"#690005","on-surface-variant":"#bbc9cd","inverse-surface":"#dae2fd","tertiary-fixed":"#ffdf9f","on-error-container":"#ffdad6","surface-tint":"#2fd9f4","surface-container-lowest":"#060e20","surface-container-high":"#222a3d","surface-container-highest":"#2d3449","on-secondary":"#003825","primary-fixed-dim":"#2fd9f4","background":"#0b1326","inverse-on-surface":"#283044","on-primary-container":"#005763","on-secondary-fixed-variant":"#005137","on-surface":"#dae2fd","on-secondary-container":"#00452e","error":"#ffb4ab","primary":"#8aebff","outline-variant":"#3c494c"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"margin-lg":"1.5rem","space-md":"0.75rem","space-xs":"0.25rem","space-lg":"1rem",gutter:"1rem","gutter-lg":"1.5rem","space-xl":"1.5rem","space-sm":"0.5rem",margin:"1rem","margin-xl":"2rem"},fontFamily:{"headline-xl-mobile":["Geist"],"label-md":["JetBrains Mono"],"label-lg":["JetBrains Mono"],"body-md":["Geist"],"headline-md":["Geist"],"body-lg":["Geist"],"headline-lg":["Geist"],"headline-xl":["Geist"],"headline-sm":["Geist"],"body-sm":["Geist"],"label-sm":["JetBrains Mono"]},fontSize:{"headline-xl-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-md":["11px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"500"}],"label-lg":["13px",{lineHeight:"18px",letterSpacing:"0.02em",fontWeight:"500"}],"body-md":["13px",{lineHeight:"20px",fontWeight:"400"}],"headline-md":["18px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"500"}],"body-lg":["15px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-xl":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"600"}],"headline-sm":["15px",{lineHeight:"22px",fontWeight:"500"}],"body-sm":["12px",{lineHeight:"18px",fontWeight:"400"}],"label-sm":["10px",{lineHeight:"14px",letterSpacing:"0.06em",fontWeight:"400"}]}}}};</script></head><body class="bg-surface-container-lowest font-body-md text-on-surface antialiased selection:bg-primary selection:text-on-primary min-h-screen"><header class="fixed top-0 left-0 right-0 z-50 h-[52px] bg-surface-container-lowest border-b border-outline-variant/30 flex items-center justify-between px-space-lg select-none backdrop-blur-md"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><img alt="GUARDIANNET X Shield Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrC4xsGmvFYYUQBs-9gIrPfda8B68Kbxx9TTef_BpMSWAezbHsdATq0JVbvMsFsQI193VeVVYMhiriy4h0-23v9s9_t65ORmEmB-dGXtRpldQWUeUc2GOrrjHCo4-BFMt-LQPuSRWuoQr1dhXow-pLHk65DUDFvF7cM_L_jLRt2aDmccDWwaEZaGtdHlWxfvq0_0a_Kg7Dd_KYxMfpnYAK7wANVdbe1MWwrUquoHjCrw"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-primary leading-none">GUARDIANNET X</span></div></div><div class="hidden md:flex items-center gap-space-xs"><span class="px-space-sm py-0.5 rounded-lg bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-on-surface-variant font-medium tracking-wider uppercase">TEAM HASH • 13TH PROTOCOL</span><div class="flex items-center gap-space-xs px-space-sm py-0.5 rounded-lg bg-surface-container-low border border-outline-variant/30"><span class="material-symbols-outlined text-[13px] text-primary">dns</span><span class="font-label-sm text-label-sm text-on-surface-variant">3-Tier Docker Lab:</span><span class="font-label-sm text-label-sm text-primary font-medium">dmz_net</span><span class="text-outline-variant text-[10px]">|</span><span class="font-label-sm text-label-sm text-primary font-medium">internal_net</span><span class="text-outline-variant text-[10px]">|</span><span class="font-label-sm text-label-sm text-primary font-medium">mgmt_net</span></div></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-lg bg-surface-container-high border border-outline-variant/30"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span></span><span class="font-label-sm text-label-sm font-medium tracking-wider text-secondary uppercase">SSE :8000 LIVE</span></div><div class="hidden lg:flex items-center p-0.5 rounded-lg bg-surface-container-high border border-outline-variant/40"><button class="px-space-sm py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold transition-all shadow-sm" type="button">Live Stream</button><button class="px-space-sm py-0.5 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" type="button">Demo Replay</button></div><div class="flex items-center gap-space-sm"><button class="h-8 px-space-md rounded-lg bg-surface-container-low border border-outline-variant/50 text-on-surface hover:bg-surface-container-high hover:border-outline hover:text-on-surface font-label-md text-label-md transition-all flex items-center gap-space-xs" type="button"><span class="material-symbols-outlined text-[14px]">restart_alt</span><span>Reset Lab</span></button><button class="h-8 px-space-md rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md font-semibold transition-all shadow-[0_0_12px_rgba(34,211,238,0.35)] flex items-center gap-space-xs" type="button"><span class="material-symbols-outlined text-[15px]">bolt</span><span>Run Full Scan</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><aside class="fixed left-0 top-[52px] bottom-0 w-16 hover:w-60 transition-all duration-200 group z-40 bg-surface-container-lowest border-r border-outline-variant/30 flex flex-col justify-between py-space-md overflow-hidden"><nav class="flex flex-col gap-1 w-full px-2" data-active-classes="bg-surface-container-high text-primary border-r-2 border-primary"><a aria-current="page" class="flex items-center h-10 px-3 rounded-lg transition-colors bg-surface-container-high text-primary border-r-2 border-primary" data-path="command-center" href="#"><span class="material-symbols-outlined text-[20px] shrink-0">terminal</span><span class="ml-3 font-body-md text-body-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150">Command Center</span></a><a class="flex items-center h-10 px-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="threat-matrix" href="#"><span class="material-symbols-outlined text-[20px] shrink-0">shield</span><span class="ml-3 font-body-md text-body-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150">Threat Matrix</span></a><a class="flex items-center h-10 px-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="docker-telemetry" href="#"><span class="material-symbols-outlined text-[20px] shrink-0">hub</span><span class="ml-3 font-body-md text-body-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150">Docker Telemetry</span></a><a class="flex items-center h-10 px-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="attack-graph" href="#"><span class="material-symbols-outlined text-[20px] shrink-0">account_tree</span><span class="ml-3 font-body-md text-body-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150">Attack Path Graph</span></a><a class="flex items-center h-10 px-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="ai-triage" href="#"><span class="material-symbols-outlined text-[20px] shrink-0">neurology</span><span class="ml-3 font-body-md text-body-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150">AI Copilot Triage</span></a></nav><div class="flex flex-col gap-1 w-full px-2 pt-2 border-t border-outline-variant/30"><div class="flex items-center h-10 px-3 rounded-lg text-on-surface-variant"><span class="material-symbols-outlined text-[18px] shrink-0 text-secondary">lock</span><span class="ml-3 font-label-sm text-label-sm tracking-widest uppercase whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150 text-secondary">DEFENSE ACTIVE</span></div></div></aside><div class="pl-16"><main class="w-full min-h-[calc(100vh-52px)] pt-[52px] bg-surface-container-lowest"><div class="flex flex-col w-full p-gutter-lg gap-gutter-lg select-none">
+<!-- TOP KPI TELEMETRY STRIP (4-Card Ribbon) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full">
+<!-- KPI 1 -->
+<div class="relative bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between overflow-hidden shadow-sm">
+<div class="absolute top-0 left-0 right-0 h-[2px] bg-error"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium tracking-wider uppercase">CRITICAL ATTACK PATHS</span>
+<span class="material-symbols-outlined text-[16px] text-error">alt_route</span>
+</div>
+<div class="my-space-xs flex items-baseline gap-space-sm">
+<span class="font-label-lg text-headline-lg font-bold text-error tracking-tight font-label-md">02</span>
+<span class="px-space-xs py-0.5 rounded bg-error/15 text-error font-label-sm text-[9px] uppercase tracking-wider font-semibold">Active Vector</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="h-1.5 w-1.5 rounded-full bg-error animate-ping"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">exposed-web → critical-db (3 hops)</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="relative bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between overflow-hidden shadow-sm">
+<div class="absolute top-0 left-0 right-0 h-[2px] bg-tertiary-container"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium tracking-wider uppercase">WEAK / OSINT CREDENTIALS</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary">key_visualizer</span>
+</div>
+<div class="my-space-xs flex items-baseline gap-space-sm">
+<span class="font-label-lg text-headline-lg font-bold text-tertiary-fixed-dim tracking-tight font-label-md">03 <span class="text-on-surface-variant text-body-lg font-normal">/ 05</span></span>
+<span class="px-space-xs py-0.5 rounded bg-tertiary/15 text-tertiary font-label-sm text-[9px] uppercase tracking-wider font-semibold">High Risk</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="h-1.5 w-1.5 rounded-full bg-tertiary-container"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">2 cracked via profile OSINT (bcrypt)</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="relative bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between overflow-hidden shadow-sm">
+<div class="absolute top-0 left-0 right-0 h-[2px] bg-error"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium tracking-wider uppercase">EXPOSED SENSITIVE DOCS</span>
+<span class="material-symbols-outlined text-[16px] text-error">find_in_page</span>
+</div>
+<div class="my-space-xs flex items-baseline gap-space-sm">
+<span class="font-label-lg text-headline-lg font-bold text-error tracking-tight font-label-md">04</span>
+<span class="px-space-xs py-0.5 rounded bg-error/15 text-error font-label-sm text-[9px] uppercase tracking-wider font-semibold">Confidential</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="h-1.5 w-1.5 rounded-full bg-error"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">bank_stmt.pdf, payroll.xlsx, .env</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="relative bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between overflow-hidden shadow-sm">
+<div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary-container via-error to-error"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium tracking-wider uppercase">COMPOSITE RISK SCORE</span>
+<span class="px-space-sm py-0.5 rounded bg-error text-on-error font-label-sm text-[10px] font-bold tracking-widest uppercase">CRITICAL</span>
+</div>
+<div class="my-space-xs flex items-baseline justify-between">
+<span class="font-label-lg text-headline-lg font-bold text-on-surface tracking-tight font-label-md">84 <span class="text-on-surface-variant text-body-lg font-normal">/ 100</span></span>
+<div class="flex items-center gap-1">
+<span class="h-2 w-1.5 rounded-xs bg-error"></span>
+<span class="h-3 w-1.5 rounded-xs bg-error"></span>
+<span class="h-4 w-1.5 rounded-xs bg-error"></span>
+<span class="h-5 w-1.5 rounded-xs bg-error"></span>
+<span class="h-3 w-1.5 rounded-xs bg-surface-container-highest"></span>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-gradient-to-r from-primary via-tertiary to-error h-full" style="width: 84%"></div>
+</div>
+</div>
+</section>
+<!-- MAIN WORKSPACE (Asymmetric 2-Column Split) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start w-full">
+<!-- LEFT COLUMN: Multi-Tier Attack & Identity Correlation Graph (~60%) -->
+<div class="lg:col-span-7 xl:col-span-7 bg-surface-container-low rounded-xl overflow-hidden shadow-md flex flex-col">
+<!-- Graph Card Header -->
+<div class="px-space-md py-space-sm bg-surface-container flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Multi-Tier Attack & Identity Graph</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-primary font-label-sm text-label-sm">LIVE TOPOLOGY</span>
+</div>
+<!-- Right Switcher Pill Tabs -->
+<div class="flex items-center p-0.5 rounded-lg bg-surface-container-lowest">
+<button class="px-space-sm py-1 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold transition-all shadow-[0_0_10px_rgba(34,211,238,0.3)]" type="button">Topology</button>
+<button class="px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" type="button">What-If Blast Radius</button>
+<button class="px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" type="button">Breach Replay</button>
+</div>
+</div>
+<!-- Graph Viewport Canvas Area -->
+<div class="relative w-full min-h-[460px] p-space-md bg-surface-container-lowest overflow-hidden flex flex-col justify-between" style="background-image: radial-gradient(rgba(138, 235, 255, 0.08) 1px, transparent 0); background-size: 20px 20px;">
+<!-- SVG Interactive Connectors Overlay -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-10" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter height="140%" id="glow-rose" width="140%" x="-20%" y="-20%">
+<fedropshadow dx="0" dy="0" flood-color="#ffb4ab" flood-opacity="0.8" stddeviation="3"></fedropshadow>
+</filter>
+<lineargradient id="flow-gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#f2b719"></stop>
+<stop offset="50%" stop-color="#ffb4ab"></stop>
+<stop offset="100%" stop-color="#ffb4ab"></stop>
+</lineargradient>
+</defs>
+<!-- Path 1: exposed-web to Employee Identity -->
+<path class="opacity-90" d="M 170 120 C 220 120, 240 185, 290 190" fill="none" stroke="#f2b719" stroke-dasharray="4 3" stroke-width="2"></path>
+<!-- Path 2: Employee Identity to internal-app -->
+<path d="M 430 190 C 470 190, 480 125, 520 125" fill="none" filter="url(#glow-rose)" stroke="#ffb4ab" stroke-dasharray="6 4" stroke-width="2.5"></path>
+<!-- Path 3: internal-app to Critical DB -->
+<path d="M 640 125 C 670 125, 680 230, 710 230" fill="none" filter="url(#glow-rose)" stroke="#ffb4ab" stroke-dasharray="6 4" stroke-width="2.5"></path>
+<!-- Path 4: internal-app to Sensitive Vault Docs -->
+<path d="M 580 160 C 580 220, 520 270, 450 280" fill="none" stroke="#ffb4ab" stroke-dasharray="4 3" stroke-width="2"></path>
+</svg>
+<!-- Dynamic Tactical Overlay Annotations (Badges positioned on flow) -->
+<div class="relative z-20 pointer-events-none">
+<div class="absolute top-[86px] left-[200px] -translate-x-1/2 bg-surface-container-highest px-space-xs py-0.5 rounded shadow-sm">
+<span class="font-label-sm text-[9px] text-tertiary-fixed-dim uppercase tracking-wider">CVE-2024-3094 Pivot</span>
+</div>
+<div class="absolute top-[148px] left-[460px] -translate-x-1/2 bg-surface-container-highest px-space-xs py-0.5 rounded shadow-sm">
+<span class="font-label-sm text-[9px] text-error uppercase tracking-wider font-semibold">OSINT Password Match</span>
+</div>
+<div class="absolute top-[170px] left-[650px] -translate-x-1/2 bg-surface-container-highest px-space-xs py-0.5 rounded shadow-sm">
+<span class="font-label-sm text-[9px] text-error uppercase tracking-wider font-semibold">SSRF Lateral Hop</span>
+</div>
+<div class="absolute top-[230px] left-[520px] -translate-x-1/2 bg-surface-container-highest px-space-xs py-0.5 rounded shadow-sm">
+<span class="font-label-sm text-[9px] text-error uppercase tracking-wider font-semibold">Unauthenticated Read</span>
+</div>
+</div>
+<!-- 3 Network Zone Containers -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md z-0 h-full">
+<!-- ZONE 1: DMZ_NET -->
+<div class="rounded-lg p-space-sm bg-surface-container/20 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm pb-1 bg-surface-container-low/40 rounded px-1.5 py-0.5">
+<span class="font-label-sm text-[10px] text-primary font-semibold tracking-wider">DMZ_NET (172.20.1.0/24)</span>
+<span class="material-symbols-outlined text-[13px] text-primary">public</span>
+</div>
+<!-- Node 1: exposed-web -->
+<div class="my-auto bg-surface-container-high rounded-lg p-space-sm shadow-md hover:bg-surface-variant transition-all cursor-pointer relative group">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim font-bold tracking-tight">exposed-web</span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary/20 text-tertiary font-label-sm text-[9px] font-bold">2 CVEs</span>
+</div>
+<p class="font-body-sm text-[11px] text-on-surface-variant mb-2">Nginx 1.25.1 + API Gateway</p>
+<div class="flex items-center gap-1">
+<span class="px-1 py-0.5 rounded bg-surface-container-lowest text-on-surface font-label-sm text-[9px]">:80</span>
+<span class="px-1 py-0.5 rounded bg-surface-container-lowest text-on-surface font-label-sm text-[9px]">:443</span>
+<span class="px-1 py-0.5 rounded bg-surface-container-lowest text-error font-label-sm text-[9px]">:8080/api</span>
+</div>
+</div>
+<div></div>
+</div>
+<!-- ZONE 2: INTERNAL_NET -->
+<div class="rounded-lg p-space-sm bg-surface-container/20 flex flex-col justify-between gap-space-sm">
+<div class="flex items-center justify-between mb-space-sm pb-1 bg-surface-container-low/40 rounded px-1.5 py-0.5">
+<span class="font-label-sm text-[10px] text-secondary font-semibold tracking-wider">INTERNAL_NET (172.20.2.0/24)</span>
+<span class="material-symbols-outlined text-[13px] text-secondary">lan</span>
+</div>
+<!-- Node 2: Employee Identity (COMPROMISED) -->
+<div class="bg-surface-container-high rounded-lg p-space-sm shadow-[0_0_14px_rgba(255,180,171,0.2)] hover:bg-surface-variant transition-all cursor-pointer relative ring-1 ring-error">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-error">badge</span>
+<span class="font-label-sm text-label-sm text-error font-bold">Aarav M. (Identity)</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-error text-on-error font-label-sm text-[8px] font-extrabold uppercase animate-pulse">BREACHED</span>
+</div>
+<p class="font-body-sm text-[11px] text-on-surface-variant mb-1">NovaCorp Hub Portal (:3000)</p>
+<span class="px-1.5 py-0.5 rounded bg-error/15 text-error font-label-sm text-[9px]">OSINT Credential Spray</span>
+</div>
+<!-- Node 3: internal-app -->
+<div class="bg-surface-container-high rounded-lg p-space-sm shadow-md hover:bg-surface-variant transition-all cursor-pointer">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-tertiary">memory</span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim font-bold">internal-app</span>
+</div>
+<span class="px-1 py-0.5 rounded bg-tertiary/20 text-tertiary font-label-sm text-[9px] font-bold">SSRF VULN</span>
+</div>
+<p class="font-body-sm text-[11px] text-on-surface-variant mb-1">Node Express Worker (:5000)</p>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-on-surface font-label-sm text-[9px]">GET /proxy?url=</span>
+</div>
+<!-- Node 4: Sensitive Vault Docs -->
+<div class="bg-surface-container-high rounded-lg p-space-sm shadow-[0_0_12px_rgba(255,180,171,0.15)] hover:bg-surface-variant transition-all cursor-pointer ring-1 ring-error/50">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-error">folder_open</span>
+<span class="font-label-sm text-label-sm text-error font-bold">Sensitive Vault Docs</span>
+</div>
+<span class="px-1 py-0.5 rounded bg-error/20 text-error font-label-sm text-[8px] uppercase">LEAKED</span>
+</div>
+<p class="font-body-sm text-[10px] text-on-surface-variant truncate">q4_payroll.xlsx, bank_stmt.pdf, .env</p>
+</div>
+</div>
+<!-- ZONE 3: MGMT_NET -->
+<div class="rounded-lg p-space-sm bg-surface-container/20 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm pb-1 bg-surface-container-low/40 rounded px-1.5 py-0.5">
+<span class="font-label-sm text-[10px] text-tertiary font-semibold tracking-wider">MGMT_NET (172.20.3.0/24)</span>
+<span class="material-symbols-outlined text-[13px] text-tertiary">admin_panel_settings</span>
+</div>
+<!-- Node 5: critical-db (Target Crown Jewel) -->
+<div class="my-auto bg-surface-container-high rounded-lg p-space-md shadow-[0_0_20px_rgba(255,180,171,0.25)] hover:bg-surface-variant transition-all cursor-pointer relative ring-2 ring-error">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-error">database</span>
+<span class="font-headline-sm text-headline-sm text-error font-bold">critical-db</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-error text-on-error font-label-sm text-[9px] font-black uppercase tracking-wider">CROWN JEWEL</span>
+</div>
+<p class="font-body-sm text-[11px] text-on-surface-variant mb-2">PostgreSQL 16.2 Production Cluster</p>
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between bg-surface-container-lowest px-2 py-1 rounded">
+<span class="font-label-sm text-[9px] text-on-surface-variant">Port 5432 / TLS</span>
+<span class="font-label-sm text-[9px] text-error font-bold">IN REACH (1 HOP)</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest px-2 py-1 rounded">
+<span class="font-label-sm text-[9px] text-on-surface-variant">Asset Class</span>
+<span class="font-label-sm text-[9px] text-primary font-medium">PII & Ledger DB</span>
+</div>
+</div>
+</div>
+<div></div>
+</div>
+</div>
+</div>
+<!-- Bottom Inspector & Breach Replay within Graph Card -->
+<div class="bg-surface-container p-space-md flex flex-col gap-space-sm">
+<!-- Replay Player Strip -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-space-md py-space-xs rounded-lg">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">history</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold tracking-wide">Step 3 of 5:</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Lateral Pivot via Weak Employee Auth</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-6 h-6 rounded bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">skip_previous</span>
+</button>
+<button class="w-6 h-6 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-bold" type="button">
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+</button>
+<button class="w-6 h-6 rounded bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">skip_next</span>
+</button>
+<!-- 5-Segment Progress Bar -->
+<div class="flex items-center gap-1 ml-2">
+<span class="h-1.5 w-6 rounded bg-secondary"></span>
+<span class="h-1.5 w-6 rounded bg-secondary"></span>
+<span class="h-1.5 w-6 rounded bg-primary shadow-[0_0_6px_rgba(34,211,238,0.5)]"></span>
+<span class="h-1.5 w-6 rounded bg-surface-container-highest"></span>
+<span class="h-1.5 w-6 rounded bg-surface-container-highest"></span>
+</div>
+</div>
+</div>
+<!-- Selected Node Inspector Detail Inset -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm bg-surface-container-lowest px-space-md py-space-sm rounded-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-error/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[18px]">fingerprint</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Active Node Focus: Employee Identity: Aarav M.</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Matched OSINT pattern: <span class="text-error font-medium">aarav1999_bruno</span> | zxcvbn crack time: <span class="text-tertiary font-medium">0.4s</span></span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-1 rounded bg-error/20 text-error font-label-sm text-label-sm font-semibold">Linked Docs: 3 Exposed</span>
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-surface-variant text-primary font-label-sm text-label-sm transition-colors" type="button">View Hash Audit</button>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Stacked Inset Feeds (~40%) -->
+<div class="lg:col-span-5 xl:col-span-5 flex flex-col gap-3 w-full">
+<!-- TOP RIGHT CARD: Live Security & Identity Telemetry -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-md flex flex-col">
+<!-- Header -->
+<div class="flex flex-wrap items-center justify-between gap-space-xs pb-space-sm mb-space-sm bg-surface-container-low">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">sensors</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Live Telemetry Stream</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-lowest p-0.5 rounded-lg">
+<button class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-[10px] font-medium" type="button">All (14)</button>
+<button class="px-2 py-0.5 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-[10px]" type="button">Infra & CVEs</button>
+<button class="px-2 py-0.5 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-[10px]" type="button">OSINT & Docs</button>
+</div>
+</div>
+<!-- Inset Event Rows -->
+<div class="flex flex-col gap-1.5 overflow-hidden">
+<!-- Event 1 -->
+<div class="bg-[#111C33] p-space-xs rounded-lg flex items-center justify-between gap-space-sm hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="w-1.5 h-1.5 rounded-full bg-error shrink-0 animate-ping"></span>
+<span class="px-1 py-0.2 rounded bg-error/20 text-error font-label-sm text-[9px] font-bold shrink-0">OSINT-BCRYPT</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant shrink-0">20:31:04</span>
+<span class="font-body-sm text-[11px] text-on-surface truncate">Account aarav@novacorp cracked using DOB + pet name ('Bruno')</span>
+</div>
+<button class="material-symbols-outlined text-[16px] text-on-surface-variant hover:text-primary shrink-0" type="button">chevron_right</button>
+</div>
+<!-- Event 2 -->
+<div class="bg-[#111C33] p-space-xs rounded-lg flex items-center justify-between gap-space-sm hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="w-1.5 h-1.5 rounded-full bg-error shrink-0"></span>
+<span class="px-1 py-0.2 rounded bg-error/20 text-error font-label-sm text-[9px] font-bold shrink-0">DOC-INSPECT</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant shrink-0">20:31:02</span>
+<span class="font-body-sm text-[11px] text-on-surface truncate">Exposure in q4_payroll.xlsx & .env (DB_PASSWORD leaked)</span>
+</div>
+<button class="material-symbols-outlined text-[16px] text-on-surface-variant hover:text-primary shrink-0" type="button">chevron_right</button>
+</div>
+<!-- Event 3 -->
+<div class="bg-[#111C33] p-space-xs rounded-lg flex items-center justify-between gap-space-sm hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container shrink-0"></span>
+<span class="px-1 py-0.2 rounded bg-tertiary/20 text-tertiary font-label-sm text-[9px] font-bold shrink-0">TRIVY-CVE</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant shrink-0">20:30:58</span>
+<span class="font-body-sm text-[11px] text-on-surface truncate">exposed-web flagged: CVE-2024-3094 (CVSS 9.1) on OpenSSL</span>
+</div>
+<button class="material-symbols-outlined text-[16px] text-on-surface-variant hover:text-primary shrink-0" type="button">chevron_right</button>
+</div>
+<!-- Event 4 -->
+<div class="bg-[#111C33] p-space-xs rounded-lg flex items-center justify-between gap-space-sm hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container shrink-0"></span>
+<span class="px-1 py-0.2 rounded bg-tertiary/20 text-tertiary font-label-sm text-[9px] font-bold shrink-0">HTTPX-DAST</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant shrink-0">20:30:54</span>
+<span class="font-body-sm text-[11px] text-on-surface truncate">internal-app /proxy endpoint vulnerable to unvalidated SSRF</span>
+</div>
+<button class="material-symbols-outlined text-[16px] text-on-surface-variant hover:text-primary shrink-0" type="button">chevron_right</button>
+</div>
+<!-- Event 5 -->
+<div class="bg-[#111C33] p-space-xs rounded-lg flex items-center justify-between gap-space-sm hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0"></span>
+<span class="px-1 py-0.2 rounded bg-primary/20 text-primary font-label-sm text-[9px] font-bold shrink-0">NMAP-DISC</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant shrink-0">20:30:49</span>
+<span class="font-body-sm text-[11px] text-on-surface truncate">Discovered 3 active containers across dmz_net, internal_net</span>
+</div>
+<button class="material-symbols-outlined text-[16px] text-on-surface-variant hover:text-primary shrink-0" type="button">chevron_right</button>
+</div>
+</div>
+</div>
+<!-- BOTTOM RIGHT CARD: Gemini AI Analyst & Automated Remediation -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-md flex flex-col justify-between">
+<!-- Header -->
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-container-low">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-secondary">neurology</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Gemini Security Analyst</span>
+</div>
+<span class="px-space-sm py-0.5 rounded-full bg-secondary/15 text-secondary font-label-sm text-[9px] font-bold tracking-wider uppercase">Grounded in Verified Telemetry</span>
+</div>
+<!-- Inset AI Content Box -->
+<div class="bg-surface-container-lowest rounded-lg p-space-sm flex flex-col gap-space-sm">
+<!-- Kill-Chain Synthesis -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary">auto_awesome</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold tracking-wide uppercase">Kill-Chain Synthesis</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-snug">
+              Exposed web SSRF route provides direct network pivot to unsegmented employee auth service. OSINT pattern matching cracked Aarav M.'s password in <1 sec, granting immediate lateral read authority over internal payroll records and staging database credentials.
+            </p>
+</div>
+<!-- Playbook Actions Checklist -->
+<div class="flex flex-col gap-1.5 pt-1">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase font-semibold tracking-wider">Recommended Docker & Auth Playbook</span>
+<div class="space-y-1">
+<label class="flex items-start gap-space-xs p-1.5 rounded bg-surface-container-high/60 hover:bg-surface-container-high cursor-pointer transition-colors">
+<input checked="" class="mt-0.5 rounded bg-surface-container-lowest text-primary" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-[11px] text-on-surface font-medium truncate">Isolate internal-app from mgmt_net via Docker network policy</span>
+<span class="font-label-sm text-[9px] text-secondary">High Containment Impact</span>
+</div>
+</label>
+<label class="flex items-start gap-space-xs p-1.5 rounded bg-surface-container-high/60 hover:bg-surface-container-high cursor-pointer transition-colors">
+<input checked="" class="mt-0.5 rounded bg-surface-container-lowest text-primary" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-[11px] text-on-surface font-medium truncate">Enforce strong password policy & revoke Aarav M. session</span>
+<span class="font-label-sm text-tertiary">Zero Trust Identity Sync</span>
+</div>
+</label>
+<label class="flex items-start gap-space-xs p-1.5 rounded bg-surface-container-high/60 hover:bg-surface-container-high cursor-pointer transition-colors">
+<input checked="" class="mt-0.5 rounded bg-surface-container-lowest text-primary" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-[11px] text-on-surface font-medium truncate">Restrict public read access & rotate DB secrets in .env</span>
+<span class="font-label-sm text-error">Critical Secret Leak</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="h-2 w-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Ready to execute</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="h-8 px-space-md rounded bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-colors" type="button">
+              Verify Fix
+            </button>
+<button class="h-8 px-space-md rounded bg-secondary-container hover:bg-secondary text-on-secondary font-label-md text-label-md font-bold transition-all shadow-[0_0_12px_rgba(69,223,164,0.3)] flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[15px]">security_update_good</span>
+<span>Apply Docker Remediation</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- BOTTOM DEFENSE PIPELINE STRIP (Full Width 7-Stage Closed-Loop) -->
+<footer class="w-full bg-surface-container-low rounded-xl p-space-xs shadow-md overflow-x-auto">
+<div class="flex items-center justify-between min-w-[840px] h-10 px-space-sm">
+<!-- Stage 1 -->
+<div class="flex items-center gap-2 flex-1">
+<span class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary flex items-center justify-center font-bold text-[10px]">
+<span class="material-symbols-outlined text-[12px]">check</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-secondary font-bold tracking-wider">1. DISCOVER</span>
+<span class="font-label-sm text-[8px] text-on-surface-variant">Done • 8 Subnets</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[16px] mx-1">chevron_right</span>
+<!-- Stage 2 -->
+<div class="flex items-center gap-2 flex-1">
+<span class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary flex items-center justify-center font-bold text-[10px]">
+<span class="material-symbols-outlined text-[12px]">check</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-secondary font-bold tracking-wider">2. ASSESS</span>
+<span class="font-label-sm text-[8px] text-on-surface-variant">Done • 5 CVEs</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[16px] mx-1">chevron_right</span>
+<!-- Stage 3 -->
+<div class="flex items-center gap-2 flex-1">
+<span class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary flex items-center justify-center font-bold text-[10px]">
+<span class="material-symbols-outlined text-[12px]">check</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-secondary font-bold tracking-wider">3. CORRELATE</span>
+<span class="font-label-sm text-[8px] text-on-surface-variant">Done • Identity-Linked</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[16px] mx-1">chevron_right</span>
+<!-- Stage 4 -->
+<div class="flex items-center gap-2 flex-1">
+<span class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary flex items-center justify-center font-bold text-[10px]">
+<span class="material-symbols-outlined text-[12px]">check</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-secondary font-bold tracking-wider">4. PREDICT</span>
+<span class="font-label-sm text-[8px] text-on-surface-variant">Done • 2 Kill-Chains</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[16px] mx-1">chevron_right</span>
+<!-- Stage 5: Active Glowing -->
+<div class="flex items-center gap-2 flex-1 px-2 py-1 rounded bg-primary/10 shadow-[0_0_10px_rgba(34,211,238,0.2)]">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-[10px] animate-pulse">
+<span class="material-symbols-outlined text-[12px]">play_circle</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-primary font-bold tracking-wider">5. SIMULATE</span>
+<span class="font-label-sm text-[8px] text-primary">Active Blast Analysis</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[16px] mx-1">chevron_right</span>
+<!-- Stage 6 -->
+<div class="flex items-center gap-2 flex-1 opacity-60">
+<span class="w-5 h-5 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold text-[10px]">6</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-on-surface-variant font-bold tracking-wider">6. REMEDIATE</span>
+<span class="font-label-sm text-[8px] text-on-surface-variant">Pending Approval</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[16px] mx-1">chevron_right</span>
+<!-- Stage 7 -->
+<div class="flex items-center gap-2 flex-1 opacity-60">
+<span class="w-5 h-5 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold text-[10px]">7</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-on-surface-variant font-bold tracking-wider">7. VERIFY</span>
+<span class="font-label-sm text-[8px] text-on-surface-variant">Awaiting Execution</span>
+</div>
+</div>
+</div>
+</footer>
+</div></main></div></body></html>

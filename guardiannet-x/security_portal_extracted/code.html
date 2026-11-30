@@ -1,0 +1,1688 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030a15">
+<title>GUARDIANNET X — Cyber Defence System</title>
+<style>
+:root{
+  --cyan:#42e4ff;
+  --cyan-glow:rgba(66,228,255,0.45);
+  --blue:#168fff;
+  --bg:#030a15;
+  --surface:#071728;
+  --surface-alt:#0b213a;
+  --surface-border:rgba(66,228,255,0.18);
+  --ice:#eaf8ff;
+  --text-muted:#85b6d3;
+  --warning:#ffb020;
+  --danger:#ff4d6d;
+  --success:#00f090;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ice);
+  font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  line-height:1.5;
+}
+/* Cyber grid background */
+.cyber-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(50,177,245,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(50,177,245,0.08) 1px,transparent 1px);
+  background-size:50px 50px;
+  background-position:center;
+}
+.cyber-glow{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 15%,rgba(22,143,255,0.15),transparent 65%),
+             radial-gradient(ellipse at 80% 85%,rgba(66,228,255,0.08),transparent 60%);
+}
+.app-container{
+  position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;
+}
+
+/* Header & HUD */
+.site-header{
+  background:rgba(3,10,21,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--surface-border);
+  position:sticky;top:0;z-index:50;
+  padding:14px 28px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.brand-title{
+  font-size:18px;font-weight:800;letter-spacing:0.12em;color:#fff;
+  display:flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;
+}
+.brand-title .net{color:var(--cyan);text-shadow:0 0 16px var(--cyan-glow)}
+.brand-tag{
+  font-size:10px;padding:3px 8px;border-radius:4px;
+  background:rgba(66,228,255,0.1);border:1px solid rgba(66,228,255,0.3);
+  color:var(--cyan);letter-spacing:1px;font-weight:600;
+}
+.nav-status{
+  display:flex;align-items:center;gap:18px;font-size:11px;letter-spacing:1.5px;color:var(--text-muted);text-transform:uppercase;
+}
+.status-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:12px;
+  background:rgba(7,23,40,0.8);border:1px solid rgba(66,228,255,0.2);
+}
+.pulse-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 8px var(--cyan);animation:blink 1.8s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* Page Sections Management */
+.page-view{display:none;padding:32px 24px;max-width:1300px;margin:0 auto;width:100%;flex:1}
+.page-view.active{display:block;animation:fadeIn 0.35s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* Page 1: Landing Overlay / Frame */
+.landing-frame{
+  position:fixed;inset:0;z-index:90;background:#030a15;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.landing-frame.hidden{display:none}
+.landing-hud{
+  position:absolute;top:20px;left:24px;right:24px;display:flex;justify-content:space-between;
+  font-size:10px;letter-spacing:2px;color:var(--text-muted);z-index:10;
+}
+.landing-hero{
+  position:relative;z-index:5;text-align:center;max-width:850px;padding:20px;
+}
+.shield-emblem{
+  width:160px;height:160px;margin:0 auto 24px;position:relative;display:grid;place-items:center;
+}
+.shield-circle{
+  position:absolute;inset:0;border:1px dashed rgba(66,228,255,0.4);border-radius:50%;
+  animation:rotateSlow 40s linear infinite;
+}
+.shield-glow{
+  position:absolute;inset:15px;background:radial-gradient(circle,rgba(66,228,255,0.25),transparent 70%);
+  filter:blur(10px);border-radius:50%;
+}
+.shield-svg{
+  width:84px;height:84px;filter:drop-shadow(0 0 20px var(--cyan));
+}
+@keyframes rotateSlow{to{transform:rotate(360deg)}}
+
+.landing-brand{
+  font-size:clamp(36px,6vw,68px);font-weight:900;letter-spacing:0.18em;
+  text-shadow:0 0 35px rgba(22,143,255,0.5);margin-bottom:12px;
+}
+.landing-brand .net{color:var(--cyan);text-shadow:0 0 30px var(--cyan-glow)}
+.landing-tagline{
+  font-size:clamp(12px,1.5vw,16px);letter-spacing:0.35em;color:#b5e8fb;font-weight:600;margin-bottom:28px;
+}
+.btn-enter{
+  display:inline-flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,rgba(66,228,255,0.2),rgba(22,143,255,0.3));
+  border:1px solid var(--cyan);
+  color:#fff;font-weight:700;letter-spacing:2px;font-size:13px;
+  padding:15px 36px;border-radius:6px;cursor:pointer;
+  box-shadow:0 0 25px rgba(66,228,255,0.3);
+  transition:all 0.25s;text-transform:uppercase;
+}
+.btn-enter:hover{
+  background:var(--cyan);color:#030a15;box-shadow:0 0 40px var(--cyan);
+  transform:translateY(-2px);
+}
+
+/* Page 2: Role Selection */
+.role-hero{
+  text-align:center;margin:30px auto 48px;max-width:680px;
+}
+.role-hero h1{
+  font-size:32px;font-weight:800;letter-spacing:3px;margin-bottom:10px;text-transform:uppercase;
+  color:#fff;
+}
+.role-hero p{
+  color:var(--text-muted);font-size:15px;letter-spacing:0.5px;
+}
+.role-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:32px;
+  max-width:920px;margin:0 auto 40px;
+}
+.role-card{
+  background:linear-gradient(180deg,rgba(7,23,40,0.85) 0%,rgba(11,33,58,0.7) 100%);
+  border:1px solid var(--surface-border);
+  border-radius:12px;padding:36px 30px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  position:relative;overflow:hidden;
+  transition:all 0.3s cubic-bezier(0.16,1,0.3,1);
+  box-shadow:0 12px 36px rgba(0,0,0,0.4);
+}
+.role-card:before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.role-card:hover{
+  border-color:var(--cyan);transform:translateY(-4px);
+  box-shadow:0 20px 48px rgba(66,228,255,0.15);
+}
+.role-card:hover:before{opacity:1}
+.role-icon-box{
+  width:76px;height:76px;border-radius:16px;
+  background:rgba(66,228,255,0.08);border:1px solid rgba(66,228,255,0.25);
+  display:grid;place-items:center;margin-bottom:24px;
+  color:var(--cyan);box-shadow:0 0 20px rgba(66,228,255,0.15);
+}
+.role-card h2{
+  font-size:22px;font-weight:700;letter-spacing:1px;margin-bottom:12px;color:#fff;
+}
+.role-card p{
+  color:var(--text-muted);font-size:14px;margin-bottom:28px;flex:1;line-height:1.6;
+}
+.role-badge{
+  font-size:10px;padding:4px 10px;border-radius:20px;margin-bottom:16px;letter-spacing:1px;
+  background:rgba(22,143,255,0.15);border:1px solid rgba(22,143,255,0.35);color:var(--cyan);
+}
+
+/* Buttons */
+.btn-primary{
+  background:linear-gradient(135deg,#168fff,#42e4ff);
+  color:#030a15;font-weight:700;font-size:13px;letter-spacing:1px;
+  padding:12px 28px;border-radius:6px;border:none;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:all 0.2s;text-transform:uppercase;width:100%;
+}
+.btn-primary:hover{
+  box-shadow:0 0 25px var(--cyan-glow);transform:scale(1.01);
+}
+.btn-secondary{
+  background:rgba(66,228,255,0.08);
+  border:1px solid rgba(66,228,255,0.25);
+  color:var(--ice);font-weight:600;font-size:12px;letter-spacing:1px;
+  padding:8px 16px;border-radius:6px;cursor:pointer;
+  transition:all 0.2s;display:inline-flex;align-items:center;gap:6px;
+}
+.btn-secondary:hover{
+  background:rgba(66,228,255,0.16);border-color:var(--cyan);color:#fff;
+}
+.btn-ghost{
+  background:none;border:none;color:var(--text-muted);font-size:12px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:color 0.2s;
+}
+.btn-ghost:hover{color:var(--cyan)}
+
+/* Layout: Dashboard Structure */
+.dash-layout{
+  display:grid;grid-template-columns:240px 1fr;gap:24px;
+}
+.sidebar{
+  background:var(--surface);border:1px solid var(--surface-border);border-radius:10px;
+  padding:20px 16px;height:fit-content;position:sticky;top:84px;
+}
+.org-info{
+  padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--surface-border);
+}
+.org-info h4{font-size:11px;letter-spacing:1.5px;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px}
+.org-info .org-val{font-size:13px;font-weight:700;color:#fff}
+.org-info .team-tag{
+  font-size:10px;display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;
+  background:rgba(255,176,32,0.12);color:var(--warning);border:1px solid rgba(255,176,32,0.3);
+  font-weight:600;letter-spacing:1px;
+}
+
+.nav-menu{list-style:none}
+.nav-item{
+  display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:6px;
+  font-size:13px;color:var(--text-muted);cursor:pointer;transition:all 0.2s;margin-bottom:4px;
+}
+.nav-item:hover{background:rgba(66,228,255,0.06);color:var(--ice)}
+.nav-item.active{
+  background:rgba(66,228,255,0.12);border:1px solid rgba(66,228,255,0.3);color:var(--cyan);font-weight:600;
+}
+.nav-item svg{width:16px;height:16px;opacity:0.8}
+
+.main-content{
+  display:flex;flex-direction:column;gap:24px;
+}
+
+/* Cards & Surfaces */
+.card{
+  background:var(--surface);border:1px solid var(--surface-border);border-radius:10px;
+  padding:24px;position:relative;
+}
+.card-header{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;
+  flex-wrap:wrap;gap:12px;
+}
+.card-title{
+  font-size:16px;font-weight:700;letter-spacing:0.5px;color:#fff;
+  display:flex;align-items:center;gap:8px;
+}
+.card-title svg{width:18px;height:18px;color:var(--cyan)}
+
+/* Status Badges */
+.badge{
+  font-size:11px;font-weight:600;letter-spacing:0.8px;padding:3px 10px;border-radius:12px;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.badge-clean{background:rgba(0,240,144,0.12);border:1px solid rgba(0,240,144,0.3);color:var(--success)}
+.badge-warning{background:rgba(255,176,32,0.12);border:1px solid rgba(255,176,32,0.3);color:var(--warning)}
+.badge-danger{background:rgba(255,77,109,0.12);border:1px solid rgba(255,77,109,0.3);color:var(--danger)}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+
+/* Search Bar */
+.search-box{
+  position:relative;width:280px;
+}
+.search-box input{
+  width:100%;background:rgba(3,10,21,0.6);border:1px solid var(--surface-border);
+  border-radius:6px;padding:9px 12px 9px 34px;color:var(--ice);font-size:13px;
+  transition:all 0.2s;
+}
+.search-box input:focus{
+  outline:none;border-color:var(--cyan);box-shadow:0 0 10px rgba(66,228,255,0.2);
+}
+.search-icon{
+  position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--text-muted);
+}
+
+/* Directory Table / Cards */
+.emp-table{
+  width:100%;border-collapse:collapse;text-align:left;font-size:13px;
+}
+.emp-table th{
+  padding:12px 16px;color:var(--text-muted);font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;font-size:10px;border-bottom:1px solid var(--surface-border);
+}
+.emp-table td{
+  padding:16px;border-bottom:1px solid rgba(66,228,255,0.07);vertical-align:middle;
+}
+.emp-row{
+  transition:background 0.2s;cursor:pointer;
+}
+.emp-row:hover{
+  background:rgba(66,228,255,0.04);
+}
+.emp-name-cell{
+  font-weight:600;color:#fff;display:flex;align-items:center;gap:12px;
+}
+.emp-avatar{
+  width:34px;height:34px;border-radius:8px;background:var(--surface-alt);
+  border:1px solid rgba(66,228,255,0.25);display:grid;place-items:center;
+  font-size:12px;font-weight:700;color:var(--cyan);
+}
+.emp-id-badge{
+  font-family:monospace;font-size:11px;color:var(--cyan);letter-spacing:1px;
+}
+
+/* Employee Details Page */
+.detail-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;
+}
+.info-field{
+  margin-bottom:14px;
+}
+.field-label{
+  font-size:11px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;
+}
+.field-val{
+  font-size:14px;color:#fff;font-weight:500;
+}
+.field-val.sec{color:var(--cyan);font-family:monospace}
+
+/* Document List */
+.doc-list{
+  display:flex;flex-direction:column;gap:12px;
+}
+.doc-item{
+  display:flex;align-items:center;justify-content:space-between;padding:14px 18px;
+  background:rgba(3,10,21,0.5);border:1px solid var(--surface-border);border-radius:8px;
+  transition:all 0.2s;
+}
+.doc-item:hover{
+  border-color:rgba(66,228,255,0.35);background:rgba(7,23,40,0.6);
+}
+.doc-left{
+  display:flex;align-items:center;gap:14px;
+}
+.doc-icon{
+  width:38px;height:38px;border-radius:8px;background:rgba(66,228,255,0.08);
+  border:1px solid rgba(66,228,255,0.2);display:grid;place-items:center;color:var(--cyan);
+}
+.doc-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:2px}
+.doc-meta{font-size:11px;color:var(--text-muted)}
+.doc-actions{display:flex;align-items:center;gap:10px}
+
+/* Redaction Modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(2,7,17,0.85);backdrop-filter:blur(6px);
+  z-index:100;display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-backdrop.open{display:flex}
+.modal-card{
+  background:var(--surface);border:1px solid var(--surface-border);
+  border-radius:12px;max-width:620px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,0.6);
+  overflow:hidden;animation:fadeIn 0.2s ease-out;
+}
+.modal-header{
+  padding:16px 20px;background:rgba(3,10,21,0.6);border-bottom:1px solid var(--surface-border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.modal-body{padding:20px}
+.redacted-box{
+  background:#020711;border:1px solid rgba(66,228,255,0.15);border-radius:6px;
+  padding:16px;font-family:monospace;font-size:12px;line-height:1.8;color:#a5d5f2;
+}
+.redacted-tag{
+  background:#ff4d6d;color:#fff;padding:2px 6px;border-radius:3px;font-size:10px;font-weight:700;
+  letter-spacing:1px;
+}
+
+/* Forms: Login & Register */
+.auth-container{
+  max-width:440px;margin:40px auto;width:100%;
+}
+.auth-card{
+  background:var(--surface);border:1px solid var(--surface-border);border-radius:12px;
+  padding:36px 30px;box-shadow:0 16px 40px rgba(0,0,0,0.5);
+}
+.form-group{margin-bottom:18px}
+.form-label{
+  display:block;font-size:11px;color:var(--text-muted);letter-spacing:1px;
+  text-transform:uppercase;margin-bottom:6px;font-weight:600;
+}
+.form-input{
+  width:100%;background:rgba(3,10,21,0.7);border:1px solid var(--surface-border);
+  border-radius:6px;padding:11px 14px;color:var(--ice);font-size:13px;
+  transition:all 0.2s;
+}
+.form-input:focus{
+  outline:none;border-color:var(--cyan);box-shadow:0 0 12px rgba(66,228,255,0.25);
+}
+.input-wrap{position:relative}
+.pw-toggle{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:11px;
+}
+.auth-switch{
+  text-align:center;margin-top:20px;font-size:12px;color:var(--text-muted);
+}
+.auth-switch a{color:var(--cyan);cursor:pointer;text-decoration:none;font-weight:600}
+.auth-switch a:hover{text-decoration:underline}
+
+/* Notification banner */
+.alert-banner{
+  background:rgba(0,240,144,0.12);border:1px solid rgba(0,240,144,0.3);color:var(--success);
+  padding:12px 16px;border-radius:8px;font-size:12px;display:flex;align-items:center;
+  gap:10px;margin-bottom:20px;display:none;
+}
+.alert-banner.show{display:flex}
+
+@media(max-width:860px){
+  .dash-layout{grid-template-columns:1fr}
+  .sidebar{position:static;margin-bottom:20px}
+}
+</style>
+</head>
+<body>
+<div class="cyber-bg"></div>
+<div class="cyber-glow"></div>
+
+<div class="app-container">
+
+  <!-- ==================== PAGE 1: EXISTING GUARDIANNET X LANDING PAGE ==================== -->
+  <div id="page-landing" class="landing-frame active">
+    <div class="landing-hud">
+      <div><span class="pulse-dot" style="display:inline-block;vertical-align:middle;margin-right:6px"></span> CYBER DEFENCE SYSTEM</div>
+      <div>SECURE NETWORK <span class="pulse-dot" style="display:inline-block;vertical-align:middle;margin-left:6px"></span></div>
+    </div>
+    <div class="landing-hero">
+      <div class="shield-emblem">
+        <div class="shield-circle"></div>
+        <div class="shield-glow"></div>
+        
+      </div>
+      
+      
+      <div style="margin-top: 12px; margin-bottom: 32px; text-align: center;"><div style="font-size: clamp(56px, 7.5vw, 76px); font-weight: 900; letter-spacing: 0.24em; color: #ffffff; text-transform: uppercase; text-shadow: 0 0 15px rgba(255,255,255,0.8), 0 0 35px rgba(66,228,255,0.65), 0 0 65px rgba(22,143,255,0.45); line-height: 1.1; margin-bottom: 10px;">NEXORA</div><div style="font-size: 15px; font-weight: 700; letter-spacing: 0.58em; color: #85d8ff; text-transform: uppercase; text-shadow: 0 0 16px rgba(66,228,255,0.5);">TECHNOLOGIES</div></div><div style="margin-top:20px">
+        <button class="btn-enter" onclick="navigateTo('page-role')" fdprocessedid="g00ea">
+          <span>ENTER SYSTEM ACCESS</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Navigation Header (for Pages 2-7) -->
+  <header class="site-header">
+    <div class="brand-title" onclick="navigateTo('page-role')">
+      <span>GUARDIA<span class="net">NNET</span> X</span>
+      <span class="brand-tag">PORTAL</span>
+    </div>
+    <div class="nav-status">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span id="global-role-indicator">ACCESS SELECTION</span>
+      </div>
+      <button class="btn-secondary" style="padding: 4px 10px; font-size: 11px;" onclick="navigateTo('page-landing')" fdprocessedid="hurebc">
+        Home
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE 2: ROLE SELECTION ==================== -->
+  <main id="page-role" class="page-view">
+    <div class="role-hero">
+      <h1>SELECT YOUR ROLE</h1>
+      <p>Choose how you want to access GUARDIANNET X.</p>
+    </div>
+    <div class="role-grid">
+      <!-- Card 1: Manager -->
+      <div class="role-card">
+        <div class="role-badge">OPERATIONAL CONTROLLER</div>
+        <div class="role-icon-box">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <h2>Manager</h2>
+        <p>Monitor employees and review organizational security across departments and active protocols.</p>
+        <button class="btn-primary" onclick="enterManagerFlow()" fdprocessedid="irn62">
+          Continue as Manager
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+
+      <!-- Card 2: Employee -->
+      <div class="role-card">
+        <div class="role-badge">MEMBER PORTAL</div>
+        <div class="role-icon-box">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="7" r="4"></circle>
+            <path d="M5.5 21a8.38 8.38 0 0 1 13 0"></path>
+            <path d="M12 14v7"></path>
+          </svg>
+        </div>
+        <h2>Employee</h2>
+        <p>Access your personal profile, credentials security, and confidential document repository.</p>
+        <button class="btn-primary" onclick="enterEmployeeFlow()" fdprocessedid="w5egb">
+          Continue as Employee
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== PAGE 3: MANAGER DASHBOARD ==================== -->
+  <main id="page-manager-dash" class="page-view">
+    <div class="dash-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="org-info">
+          <h4>Organization</h4>
+          <div class="org-val">NovaCorp</div>
+          <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Engineering &amp; Operations</div>
+          <span class="team-tag">HASH | 13TH PROTOCOL</span>
+        </div>
+        <ul class="nav-menu">
+          <li class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            Overview
+          </li>
+          <li class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+            Employee Directory
+          </li>
+          <li class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            Document Overview
+          </li>
+          <li class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Security Reports
+          </li>
+          <li class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            Settings
+          </li>
+        </ul>
+        <div style="margin-top:28px">
+          <button class="btn-ghost" onclick="navigateTo('page-role')" fdprocessedid="e3dm0q">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Switch Role
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Directory -->
+      <section class="main-content">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                Employee Directory
+              </h2>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Manage operational members and their active credential audits</div>
+            </div>
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="dirSearch" placeholder="Search by name or ID..." oninput="filterEmployees()" fdprocessedid="77a94f">
+            </div>
+          </div>
+
+          <div style="overflow-x:auto">
+            <table class="emp-table">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>ID</th>
+                  <th>Designation</th>
+                  <th>Security Status</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="empTableBody"><tr class="emp-row">
+      <td>
+        <div class="emp-name-cell">
+          <div class="emp-avatar">AS</div>
+          <div>
+            <div style="font-weight: 600; color: rgb(255, 255, 255);">Aarav Sharma</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Engineering</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="emp-id-badge">NOVA-084</span></td>
+      <td style="color: rgb(204, 227, 243);">Developer</td>
+      <td>
+        <span class="badge badge-clean">
+          <span class="badge-dot"></span>
+          Clean
+        </span>
+      </td>
+      <td style="text-align: right;">
+        <button class="btn-secondary" onclick="event.stopPropagation(); viewEmployeeDetails('NOVA-084')" fdprocessedid="7j79uq">
+          View Details
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </td>
+    </tr><tr class="emp-row">
+      <td>
+        <div class="emp-name-cell">
+          <div class="emp-avatar">RV</div>
+          <div>
+            <div style="font-weight: 600; color: rgb(255, 255, 255);">Riya Verma</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Product &amp; Design</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="emp-id-badge">NOVA-019</span></td>
+      <td style="color: rgb(204, 227, 243);">UI Designer</td>
+      <td>
+        <span class="badge badge-warning">
+          <span class="badge-dot"></span>
+          Review Recommended
+        </span>
+      </td>
+      <td style="text-align: right;">
+        <button class="btn-secondary" onclick="event.stopPropagation(); viewEmployeeDetails('NOVA-019')" fdprocessedid="agq19">
+          View Details
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </td>
+    </tr><tr class="emp-row">
+      <td>
+        <div class="emp-name-cell">
+          <div class="emp-avatar">KM</div>
+          <div>
+            <div style="font-weight: 600; color: rgb(255, 255, 255);">Kabir Mehta</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Infrastructure</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="emp-id-badge">NOVA-052</span></td>
+      <td style="color: rgb(204, 227, 243);">Backend Engineer</td>
+      <td>
+        <span class="badge badge-clean">
+          <span class="badge-dot"></span>
+          Clean
+        </span>
+      </td>
+      <td style="text-align: right;">
+        <button class="btn-secondary" onclick="event.stopPropagation(); viewEmployeeDetails('NOVA-052')" fdprocessedid="61fcn">
+          View Details
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </td>
+    </tr><tr class="emp-row">
+      <td>
+        <div class="emp-name-cell">
+          <div class="emp-avatar">AS</div>
+          <div>
+            <div style="font-weight: 600; color: rgb(255, 255, 255);">Ananya Singh</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Human Resources</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="emp-id-badge">NOVA-003</span></td>
+      <td style="color: rgb(204, 227, 243);">HR Executive</td>
+      <td>
+        <span class="badge badge-danger">
+          <span class="badge-dot"></span>
+          Action Required
+        </span>
+      </td>
+      <td style="text-align: right;">
+        <button class="btn-secondary" onclick="event.stopPropagation(); viewEmployeeDetails('NOVA-003')" fdprocessedid="brfne4">
+          View Details
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </td>
+    </tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== PAGE 4: INDIVIDUAL EMPLOYEE DETAILS (MANAGER SIDE) ==================== -->
+  <main id="page-emp-detail" class="page-view">
+    <div style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:center">
+      <button class="btn-secondary" onclick="navigateTo('page-manager-dash')" fdprocessedid="j48c9r">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        Back to Employee Directory
+      </button>
+      <div id="detail-header-badge">
+    <span class="badge badge-clean"><span class="badge-dot"></span> Clean</span>
+  </div>
+    </div>
+
+    <div class="main-content">
+      <!-- Section 1: Personal Details -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"></circle><path d="M5.5 21a8.38 8.38 0 0 1 13 0"></path></svg>
+            Personal Details
+          </h3>
+          <span class="emp-id-badge" id="det-id-pill">NOVA-084</span>
+        </div>
+        <div class="detail-grid">
+          <div class="info-field"><div class="field-label">Full Name</div><div class="field-val" id="det-name">Aarav Sharma</div></div>
+          <div class="info-field"><div class="field-label">Employee ID</div><div class="field-val sec" id="det-id">NOVA-084</div></div>
+          <div class="info-field"><div class="field-label">Date of Birth</div><div class="field-val" id="det-dob">1995-04-12</div></div>
+          <div class="info-field"><div class="field-label">City</div><div class="field-val" id="det-city">Bengaluru</div></div>
+          <div class="info-field"><div class="field-label">Department</div><div class="field-val" id="det-dept">Engineering</div></div>
+          <div class="info-field"><div class="field-label">Designation</div><div class="field-val" id="det-desig">Developer</div></div>
+          <div class="info-field"><div class="field-label">Pet</div><div class="field-val" id="det-pet">Pixel</div></div>
+          <div class="info-field"><div class="field-label">Hobby</div><div class="field-val" id="det-hobby">Capture The Flag</div></div>
+        </div>
+      </div>
+
+      <!-- Section 2: Security Details -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Security Details
+          </h3>
+          <span style="font-size: 11px; color: var(--text-muted); font-family: monospace;">PASSWORDS MASKED PER PROTOCOL</span>
+        </div>
+        <div class="detail-grid">
+          <div class="info-field"><div class="field-label">Password Strength</div><div class="field-val" id="det-pw-strength">Strong (Entropy 84%)</div></div>
+          <div class="info-field"><div class="field-label">Credential Risk Status</div><div class="field-val" id="det-cred-risk">Low Risk</div></div>
+          <div class="info-field"><div class="field-label">OSINT Correlation</div><div class="field-val" id="det-osint">No public exposures linked to corporate email</div></div>
+          <div class="info-field"><div class="field-label">HIBP Breach Indicator</div><div class="field-val" id="det-hibp">0 breaches detected across known leaks</div></div>
+          <div class="info-field"><div class="field-label">Overall Security Status</div><div class="field-val" id="det-sec-status">Clean</div></div>
+        </div>
+      </div>
+
+      <!-- Section 3: Uploaded Documents -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            Uploaded Documents
+          </h3>
+          <span style="font-size: 11px; color: var(--text-muted);">Default Redaction Enforced</span>
+        </div>
+        <div class="doc-list" id="det-doc-list"><div class="doc-item">
+        <div class="doc-left">
+          <div class="doc-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          </div>
+          <div>
+            <div class="doc-title">bank_statement_oct.pdf</div>
+            <div class="doc-meta">Type: PDF | Sensitivity: <span style="color: var(--warning);">High (PII &amp; Financial)</span> | Status: Redacted (Protected)</div>
+          </div>
+        </div>
+        <div class="doc-actions">
+          <button class="btn-secondary" onclick="openRedactModal('bank_statement_oct.pdf', 'PDF')" fdprocessedid="s8wqb">
+            View Redacted Preview
+          </button>
+        </div>
+      </div><div class="doc-item">
+        <div class="doc-left">
+          <div class="doc-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          </div>
+          <div>
+            <div class="doc-title">q4_payroll.xlsx</div>
+            <div class="doc-meta">Type: XLSX | Sensitivity: <span style="color: var(--warning);">High (Salary Data)</span> | Status: Redacted (Protected)</div>
+          </div>
+        </div>
+        <div class="doc-actions">
+          <button class="btn-secondary" onclick="openRedactModal('q4_payroll.xlsx', 'XLSX')" fdprocessedid="wvqxwr">
+            View Redacted Preview
+          </button>
+        </div>
+      </div><div class="doc-item">
+        <div class="doc-left">
+          <div class="doc-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          </div>
+          <div>
+            <div class="doc-title">.env</div>
+            <div class="doc-meta">Type: ENV | Sensitivity: <span style="color: var(--warning);">Critical (Secrets)</span> | Status: Masked per Protocol</div>
+          </div>
+        </div>
+        <div class="doc-actions">
+          <button class="btn-secondary" onclick="openRedactModal('.env', 'ENV')" fdprocessedid="22glvo">
+            View Redacted Preview
+          </button>
+        </div>
+      </div></div>
+      </div>
+
+      <!-- Section 4: Security Report -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            Security Assessment &amp; Remediation Report
+          </h3>
+        </div>
+        <div id="det-report-content" style="font-size:13px;color:#cce3f3;line-height:1.7">
+    <p style="margin-bottom: 10px;">Aarav Sharma maintains strict credential hygiene. Multi-factor authentication is enforced across all engineering repositories. No sensitive API secrets have been detected in public code dumps.</p>
+    <div style="padding: 10px 14px; background: rgba(3, 10, 21, 0.6); border-left: 3px solid var(--cyan); border-radius: 4px; font-size: 12px;">
+      <strong>GuardianNet Assessment Protocol:</strong> Continuous passive inspection active. Telemetry correlates breach databases without persisting plaintext credentials.
+    </div>
+  </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== PAGE 5: EMPLOYEE LOGIN ==================== -->
+  <main id="page-emp-login" class="page-view">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div style="text-align:center;margin-bottom:24px">
+          <div style="width:48px;height:48px;border-radius:12px;background:rgba(66,228,255,0.1);border:1px solid rgba(66,228,255,0.3);margin:0 auto 12px;display:grid;place-items:center;color:var(--cyan)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+          <h2 style="font-size: 20px; font-weight: 700; color: rgb(255, 255, 255);">EMPLOYEE LOGIN</h2>
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Access personal security data and documents</p>
+        </div>
+
+        <div id="login-alert" class="alert-banner"></div>
+
+        <form onsubmit="handleEmployeeLogin(event)">
+          <div class="form-group">
+            <label class="form-label">Employee ID</label>
+            <input type="text" id="loginEmpId" class="form-input" placeholder="e.g. NOVA-084" required="" fdprocessedid="93g4x">
+            <span style="font-size: 10px; color: var(--text-muted); margin-top: 4px; display: block;">Demo quick-login: NOVA-084, NOVA-019, NOVA-052</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-wrap">
+              <input type="text" id="loginPw" class="form-input" placeholder="••••••••••••" required="" fdprocessedid="leday9">
+              <button type="button" class="pw-toggle" onclick="togglePasswordVisibility('loginPw', this)" fdprocessedid="ub69tp">HIDE</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" style="margin-top: 10px;" fdprocessedid="1zznqs">
+            Login to Portal
+          </button>
+        </form>
+
+        <div class="auth-switch">
+          Don't have an account? <a onclick="navigateTo('page-emp-register')">Create New Account</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== PAGE 6: CREATE NEW EMPLOYEE ACCOUNT ==================== -->
+  <main id="page-emp-register" class="page-view">
+    <div class="auth-container" style="max-width:580px">
+      <div class="auth-card">
+        <div style="text-align:center;margin-bottom:24px">
+          <h2 style="font-size: 20px; font-weight: 700; color: rgb(255, 255, 255);">CREATE NEW EMPLOYEE ACCOUNT</h2>
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Register new personnel into the GuardianNet X security directory</p>
+        </div>
+
+        <form onsubmit="handleEmployeeRegister(event)">
+          <div style="font-size: 11px; font-weight: 700; color: var(--cyan); letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Personal Information</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" id="regName" class="form-input" placeholder="e.g. Rohan Kapoor" required="" fdprocessedid="89kke">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Employee ID</label>
+              <input type="text" id="regId" class="form-input" placeholder="e.g. NOVA-099" required="" fdprocessedid="4cmgen">
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="form-group">
+              <label class="form-label">Date of Birth</label>
+              <input type="date" id="regDob" class="form-input" required="">
+            </div>
+            <div class="form-group">
+              <label class="form-label">City</label>
+              <input type="text" id="regCity" class="form-input" placeholder="e.g. Bengaluru" required="" fdprocessedid="1ggvws">
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="form-group">
+              <label class="form-label">Department</label>
+              <input type="text" id="regDept" class="form-input" placeholder="e.g. Security Operations" required="" fdprocessedid="zljkhl">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Designation</label>
+              <input type="text" id="regDesig" class="form-input" placeholder="e.g. SOC Analyst" required="" fdprocessedid="rreh4o">
+            </div>
+          </div>
+
+          <div style="font-size: 11px; font-weight: 700; color: var(--cyan); letter-spacing: 1px; margin: 12px 0px; text-transform: uppercase;">Additional Profile Information</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="form-group">
+              <label class="form-label">Pet</label>
+              <input type="text" id="regPet" class="form-input" placeholder="e.g. Shadow" required="" fdprocessedid="d4ohy">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Hobby</label>
+              <input type="text" id="regHobby" class="form-input" placeholder="e.g. Drone Racing" required="" fdprocessedid="248q7c">
+            </div>
+          </div>
+
+          <div style="font-size: 11px; font-weight: 700; color: var(--cyan); letter-spacing: 1px; margin: 12px 0px; text-transform: uppercase;">Account Information</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="form-group">
+              <label class="form-label">Create Password</label>
+              <input type="password" id="regPw" class="form-input" placeholder="••••••••••••" required="" fdprocessedid="421ids">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Confirm Password</label>
+              <input type="password" id="regPwConfirm" class="form-input" placeholder="••••••••••••" required="" fdprocessedid="icqan">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" style="margin-top: 14px;" fdprocessedid="ynn2nh">
+            Create Account
+          </button>
+        </form>
+
+        <div class="auth-switch">
+          Already registered? <a onclick="navigateTo('page-emp-login')">Back to Employee Login</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== PAGE 7: EMPLOYEE DASHBOARD ==================== -->
+  <main id="page-emp-dash" class="page-view">
+    <div class="dash-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="org-info">
+          <h4>Portal Mode</h4>
+          <div class="org-val" id="emp-portal-welcome">Welcome Back</div>
+          <div style="font-size:11px;color:var(--cyan);margin-top:2px" id="emp-portal-id"></div>
+        </div>
+        <ul class="nav-menu">
+          <li class="nav-item active" onclick="switchEmpTab('overview')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            My Overview
+          </li>
+          <li class="nav-item" onclick="switchEmpTab('profile')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"></circle><path d="M5.5 21a8.38 8.38 0 0 1 13 0"></path></svg>
+            My Profile
+          </li>
+          <li class="nav-item" onclick="switchEmpTab('security')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            My Security
+          </li>
+          <li class="nav-item" onclick="switchEmpTab('docs')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            My Documents
+          </li>
+          <li class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            Security Reports
+          </li>
+          <li class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            Settings
+          </li>
+        </ul>
+        <div style="margin-top:28px">
+          <button class="btn-ghost" onclick="navigateTo('page-emp-login')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Panel -->
+      <section class="main-content">
+        <!-- Summary Cards Row -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+          <div class="card" style="padding:18px">
+            <div class="field-label">Profile Information</div>
+            <div style="font-size:16px;font-weight:700;color:#fff;margin-top:4px" id="emp-card-name"></div>
+            <div style="font-size:11px;color:var(--cyan)" id="emp-card-desig"></div>
+          </div>
+          <div class="card" style="padding:18px">
+            <div class="field-label">Password Security</div>
+            <div style="font-size: 16px; font-weight: 700; color: var(--success); margin-top: 4px;" id="emp-card-pw">Strong</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Encrypted &amp; Verified</div>
+          </div>
+          <div class="card" style="padding:18px">
+            <div class="field-label">Document Status</div>
+            <div style="font-size: 16px; font-weight: 700; color: rgb(255, 255, 255); margin-top: 4px;" id="emp-card-docs">3 Files</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Redaction active</div>
+          </div>
+        </div>
+
+        <!-- Section: Personal Details -->
+        <div class="card" id="emp-sec-personal">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"></circle><path d="M5.5 21a8.38 8.38 0 0 1 13 0"></path></svg>
+              My Personal Details
+            </h3>
+            <button class="btn-secondary" onclick="toggleEditProfile()">Edit Profile</button>
+          </div>
+          <div class="detail-grid" id="emp-view-mode">
+            <div class="info-field"><div class="field-label">Full Name</div><div class="field-val" id="my-name"></div></div>
+            <div class="info-field"><div class="field-label">Employee ID</div><div class="field-val sec" id="my-id"></div></div>
+            <div class="info-field"><div class="field-label">Date of Birth</div><div class="field-val" id="my-dob"></div></div>
+            <div class="info-field"><div class="field-label">City</div><div class="field-val" id="my-city"></div></div>
+            <div class="info-field"><div class="field-label">Department</div><div class="field-val" id="my-dept"></div></div>
+            <div class="info-field"><div class="field-label">Designation</div><div class="field-val" id="my-desig"></div></div>
+            <div class="info-field"><div class="field-label">Pet</div><div class="field-val" id="my-pet"></div></div>
+            <div class="info-field"><div class="field-label">Hobby</div><div class="field-val" id="my-hobby"></div></div>
+          </div>
+
+          <!-- Edit Profile Form (Inline) -->
+          <div id="emp-edit-mode" style="display:none">
+            <form onsubmit="saveProfileChanges(event)">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div class="form-group"><label class="form-label">City</label><input type="text" id="editCity" class="form-input"></div>
+                <div class="form-group"><label class="form-label">Department</label><input type="text" id="editDept" class="form-input"></div>
+                <div class="form-group"><label class="form-label">Pet</label><input type="text" id="editPet" class="form-input"></div>
+                <div class="form-group"><label class="form-label">Hobby</label><input type="text" id="editHobby" class="form-input"></div>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:12px">
+                <button type="submit" class="btn-primary" style="width: auto;">Save Changes</button>
+                <button type="button" class="btn-secondary" onclick="toggleEditProfile()">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Section: My Documents -->
+        <div class="card" id="emp-sec-documents">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                My Documents
+              </h3>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Upload and manage your sensitive personal files</div>
+            </div>
+            <button class="btn-primary" style="width: auto;" onclick="openUploadModal()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              + ADD A DOCUMENT
+            </button>
+          </div>
+
+          <div id="upload-alert" class="alert-banner"></div>
+
+          <div class="doc-list" id="my-doc-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Section: My Security -->
+        <div class="card" id="emp-sec-security">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              My Security Analysis
+            </h3>
+            <span class="badge badge-clean">Verified Compliance</span>
+          </div>
+          <div class="detail-grid">
+            <div class="info-field"><div class="field-label">Password Strength</div><div class="field-val" id="my-pw-str">Very Strong (16 chars, entropy 89%)</div></div>
+            <div class="info-field"><div class="field-label">Account Risk Status</div><div class="field-val" id="my-risk">LOW (No critical exposures)</div></div>
+            <div class="info-field"><div class="field-label">OSINT Assessment</div><div class="field-val" id="my-osint">Zero corporate email leaks found</div></div>
+            <div class="info-field"><div class="field-label">Security Recommendations</div><div class="field-val" style="color: var(--cyan);">Enable hardware security key token</div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Redaction Preview Modal -->
+  <div id="redact-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h4 style="font-size: 14px; font-weight: 700; color: rgb(255, 255, 255);" id="modal-doc-title">Document Redacted Preview</h4>
+        <button class="btn-ghost" onclick="closeRedactModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">
+          GUARDIANNET X AUTOMATED SECURITY PREVIEW — SENSITIVE DATA MASKED
+        </div>
+        <div class="redacted-box" id="modal-redact-content">
+          <!-- Content filled by script -->
+        </div>
+        <div style="margin-top:16px;text-align:right">
+          <button class="btn-secondary" onclick="closeRedactModal()">Close Preview</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Document Upload Modal -->
+  <div id="upload-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h4 style="font-size: 14px; font-weight: 700; color: rgb(255, 255, 255);">Upload Confidential Document</h4>
+        <button class="btn-ghost" onclick="closeUploadModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="handleDocumentUpload(event)">
+          <div class="form-group">
+            <label class="form-label">Document Name</label>
+            <input type="text" id="uploadDocName" class="form-input" placeholder="e.g. tax_return_2024.pdf" required="">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Supported File Types</label>
+            <select id="uploadDocType" class="form-input">
+              <option value="PDF">PDF (Portable Document Format)</option>
+              <option value="XLSX">XLSX (Excel Spreadsheet)</option>
+              <option value="CSV">CSV (Comma-Separated Data)</option>
+              <option value="ENV">ENV (Configuration Environment)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sensitivity Classification</label>
+            <select id="uploadDocSens" class="form-input">
+              <option value="High (PII &amp; Financial)">High (PII &amp; Financial)</option>
+              <option value="Critical (Environment Secrets)">Critical (Environment Secrets)</option>
+              <option value="Internal Operations">Internal Operations</option>
+            </select>
+          </div>
+          <div style="border:2px dashed var(--surface-border);border-radius:8px;padding:24px;text-align:center;margin-bottom:18px;background:rgba(3,10,21,0.5)">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#42e4ff" stroke-width="1.8" style="margin-bottom:8px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <div style="font-size: 12px; color: var(--ice);">Drag &amp; drop files or click to simulate upload</div>
+            <div style="font-size: 10px; color: var(--text-muted); margin-top: 4px;">Auto-redaction will apply upon scan</div>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:flex-end">
+            <button type="button" class="btn-secondary" onclick="closeUploadModal()">Cancel</button>
+            <button type="submit" class="btn-primary" style="width: auto;">Upload &amp; Scan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ==================== SHARED DEMO APPLICATION STATE ====================
+const state = {
+  activePage: 'page-landing',
+  currentRole: null, // 'manager' | 'employee'
+  currentEmployeeId: 'NOVA-084', // default active employee for login
+  employees: [
+    {
+      id: 'NOVA-084',
+      name: 'Aarav Sharma',
+      designation: 'Developer',
+      department: 'Engineering',
+      dob: '1995-04-12',
+      city: 'Bengaluru',
+      pet: 'Pixel',
+      hobby: 'Capture The Flag',
+      securityStatus: 'Clean',
+      passwordStrength: 'Strong (Entropy 84%)',
+      credentialRisk: 'Low Risk',
+      osintCorrelation: 'No public exposures linked to corporate email',
+      hibpBreach: '0 breaches detected across known leaks',
+      report: 'Aarav Sharma maintains strict credential hygiene. Multi-factor authentication is enforced across all engineering repositories. No sensitive API secrets have been detected in public code dumps.',
+      documents: [
+        { name: 'bank_statement_oct.pdf', type: 'PDF', date: '2024-10-15', sensitivity: 'High (PII & Financial)', exposure: 'Redacted (Protected)', scan: 'Clean' },
+        { name: 'q4_payroll.xlsx', type: 'XLSX', date: '2024-11-02', sensitivity: 'High (Salary Data)', exposure: 'Redacted (Protected)', scan: 'Clean' },
+        { name: '.env', type: 'ENV', date: '2024-11-20', sensitivity: 'Critical (Secrets)', exposure: 'Masked per Protocol', scan: 'Quarantined Safe' }
+      ]
+    },
+    {
+      id: 'NOVA-019',
+      name: 'Riya Verma',
+      designation: 'UI Designer',
+      department: 'Product & Design',
+      dob: '1997-08-25',
+      city: 'Mumbai',
+      pet: 'Luna',
+      hobby: 'Generative Art',
+      securityStatus: 'Review Recommended',
+      passwordStrength: 'Moderate (Reused pattern)',
+      credentialRisk: 'Medium Risk',
+      osintCorrelation: '1 personal email match on 2021 third-party design forum leak',
+      hibpBreach: '1 breach match (Canva 2019 breach)',
+      report: 'Riya Verma holds active access to user design assets. External breach telemetry flagged legacy personal credentials. Recommendation: rotate secondary email recovery passwords and enforce hardware key.',
+      documents: [
+        { name: 'brand_assets_v2.pdf', type: 'PDF', date: '2024-09-10', sensitivity: 'Internal Operations', exposure: 'Redacted', scan: 'Clean' },
+        { name: 'contractor_nda.pdf', type: 'PDF', date: '2024-10-01', sensitivity: 'High (Legal PII)', exposure: 'Redacted (Protected)', scan: 'Clean' }
+      ]
+    },
+    {
+      id: 'NOVA-052',
+      name: 'Kabir Mehta',
+      designation: 'Backend Engineer',
+      department: 'Infrastructure',
+      dob: '1993-11-04',
+      city: 'Hyderabad',
+      pet: 'Zeus',
+      hobby: 'Astronomy',
+      securityStatus: 'Clean',
+      passwordStrength: 'Very Strong (Entropy 92%)',
+      credentialRisk: 'Low Risk',
+      osintCorrelation: 'Zero matches in OSINT threat intelligence databases',
+      hibpBreach: '0 breaches detected',
+      report: 'Kabir Mehta has full audit clearance. SSH keys and production tokens are rotated every 30 days per Protocol 13 guidelines.',
+      documents: [
+        { name: 'aws_infra_spec.xlsx', type: 'XLSX', date: '2024-10-28', sensitivity: 'Critical Architecture', exposure: 'Redacted (Protected)', scan: 'Clean' },
+        { name: 'server_metrics.csv', type: 'CSV', date: '2024-11-12', sensitivity: 'Internal Telemetry', exposure: 'Redacted', scan: 'Clean' }
+      ]
+    },
+    {
+      id: 'NOVA-003',
+      name: 'Ananya Singh',
+      designation: 'HR Executive',
+      department: 'Human Resources',
+      dob: '1992-02-18',
+      city: 'Delhi',
+      pet: 'Milo',
+      hobby: 'Podcasting',
+      securityStatus: 'Action Required',
+      passwordStrength: 'Weak (Dictionary keyword found)',
+      credentialRisk: 'High Risk',
+      osintCorrelation: 'High similarity between personal pet name and internal test password',
+      hibpBreach: '2 breaches detected in 2020 credential stuffing lists',
+      report: 'URGENT: Social engineering risk elevated due to public pet and hobby correlations on LinkedIn profile. Password change prompt dispatched. Active password reset required upon next session.',
+      documents: [
+        { name: 'employee_benefits_2024.pdf', type: 'PDF', date: '2024-08-14', sensitivity: 'High (PII & Banking)', exposure: 'Redacted (Protected)', scan: 'Clean' },
+        { name: 'q3_appraisals.xlsx', type: 'XLSX', date: '2024-10-05', sensitivity: 'High (Comp Data)', exposure: 'Redacted (Protected)', scan: 'Clean' }
+      ]
+    }
+  ]
+};
+
+// ==================== NAVIGATION ROUTING ====================
+function navigateTo(pageId) {
+  // Hide landing overlay if moving to other pages
+  const landing = document.getElementById('page-landing');
+  if (pageId === 'page-landing') {
+    landing.classList.remove('hidden');
+  } else {
+    landing.classList.add('hidden');
+  }
+
+  // Deactivate all page-views
+  document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+
+  // Activate target page
+  const target = document.getElementById(pageId);
+  if (target) {
+    target.classList.add('active');
+    state.activePage = pageId;
+  }
+
+  // Update header role pill
+  const pill = document.getElementById('global-role-indicator');
+  if (pageId === 'page-manager-dash' || pageId === 'page-emp-detail') {
+    pill.textContent = 'MANAGER ACCESS';
+  } else if (pageId === 'page-emp-dash' || pageId === 'page-emp-login' || pageId === 'page-emp-register') {
+    pill.textContent = 'EMPLOYEE ACCESS';
+  } else {
+    pill.textContent = 'ACCESS SELECTION';
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function enterManagerFlow() {
+  state.currentRole = 'manager';
+  renderManagerDirectory();
+  navigateTo('page-manager-dash');
+}
+
+function enterEmployeeFlow() {
+  state.currentRole = 'employee';
+  navigateTo('page-emp-login');
+}
+
+// ==================== PAGE 3 & 4: MANAGER CONTROLLER ====================
+function renderManagerDirectory(filteredList) {
+  const list = filteredList || state.employees;
+  const tbody = document.getElementById('empTableBody');
+  tbody.innerHTML = '';
+
+  list.forEach(emp => {
+    const tr = document.createElement('tr');
+    tr.className = 'emp-row';
+    tr.onclick = (e) => {
+      // Don't trigger if clicked directly on details button
+      viewEmployeeDetails(emp.id);
+    };
+
+    let badgeClass = 'badge-clean';
+    if (emp.securityStatus.includes('Review')) badgeClass = 'badge-warning';
+    if (emp.securityStatus.includes('Action')) badgeClass = 'badge-danger';
+
+    tr.innerHTML = `
+      <td>
+        <div class="emp-name-cell">
+          <div class="emp-avatar">${emp.name.split(' ').map(n=>n[0]).join('')}</div>
+          <div>
+            <div style="font-weight:600;color:#fff">${emp.name}</div>
+            <div style="font-size:11px;color:var(--text-muted)">${emp.department}</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="emp-id-badge">${emp.id}</span></td>
+      <td style="color:#cce3f3">${emp.designation}</td>
+      <td>
+        <span class="badge ${badgeClass}">
+          <span class="badge-dot"></span>
+          ${emp.securityStatus}
+        </span>
+      </td>
+      <td style="text-align:right">
+        <button class="btn-secondary" onclick="event.stopPropagation(); viewEmployeeDetails('${emp.id}')">
+          View Details
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function filterEmployees() {
+  const query = document.getElementById('dirSearch').value.toLowerCase().trim();
+  const filtered = state.employees.filter(emp =>
+    emp.name.toLowerCase().includes(query) || emp.id.toLowerCase().includes(query)
+  );
+  renderManagerDirectory(filtered);
+}
+
+function viewEmployeeDetails(empId) {
+  const emp = state.employees.find(e => e.id === empId);
+  if (!emp) return;
+
+  // Header status pill
+  let badgeClass = 'badge-clean';
+  if (emp.securityStatus.includes('Review')) badgeClass = 'badge-warning';
+  if (emp.securityStatus.includes('Action')) badgeClass = 'badge-danger';
+
+  document.getElementById('detail-header-badge').innerHTML = `
+    <span class="badge ${badgeClass}"><span class="badge-dot"></span> ${emp.securityStatus}</span>
+  `;
+
+  // Section 1: Personal Details
+  document.getElementById('det-id-pill').textContent = emp.id;
+  document.getElementById('det-name').textContent = emp.name;
+  document.getElementById('det-id').textContent = emp.id;
+  document.getElementById('det-dob').textContent = emp.dob;
+  document.getElementById('det-city').textContent = emp.city;
+  document.getElementById('det-dept').textContent = emp.department;
+  document.getElementById('det-desig').textContent = emp.designation;
+  document.getElementById('det-pet').textContent = emp.pet;
+  document.getElementById('det-hobby').textContent = emp.hobby;
+
+  // Section 2: Security Details (Passwords never shown)
+  document.getElementById('det-pw-strength').textContent = emp.passwordStrength;
+  document.getElementById('det-cred-risk').textContent = emp.credentialRisk;
+  document.getElementById('det-osint').textContent = emp.osintCorrelation;
+  document.getElementById('det-hibp').textContent = emp.hibpBreach;
+  document.getElementById('det-sec-status').textContent = emp.securityStatus;
+
+  // Section 3: Uploaded Documents
+  const docContainer = document.getElementById('det-doc-list');
+  docContainer.innerHTML = '';
+  if (emp.documents && emp.documents.length > 0) {
+    emp.documents.forEach(doc => {
+      const item = document.createElement('div');
+      item.className = 'doc-item';
+      item.innerHTML = `
+        <div class="doc-left">
+          <div class="doc-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div>
+            <div class="doc-title">${doc.name}</div>
+            <div class="doc-meta">Type: ${doc.type} | Sensitivity: <span style="color:var(--warning)">${doc.sensitivity}</span> | Status: ${doc.exposure}</div>
+          </div>
+        </div>
+        <div class="doc-actions">
+          <button class="btn-secondary" onclick="openRedactModal('${doc.name}', '${doc.type}')">
+            View Redacted Preview
+          </button>
+        </div>
+      `;
+      docContainer.appendChild(item);
+    });
+  } else {
+    docContainer.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:10px">No documents currently uploaded.</div>`;
+  }
+
+  // Section 4: Security Report
+  document.getElementById('det-report-content').innerHTML = `
+    <p style="margin-bottom:10px">${emp.report}</p>
+    <div style="padding:10px 14px;background:rgba(3,10,21,0.6);border-left:3px solid var(--cyan);border-radius:4px;font-size:12px">
+      <strong>GuardianNet Assessment Protocol:</strong> Continuous passive inspection active. Telemetry correlates breach databases without persisting plaintext credentials.
+    </div>
+  `;
+
+  navigateTo('page-emp-detail');
+}
+
+// ==================== PAGE 5 & 6: EMPLOYEE AUTH & REGISTRATION ====================
+function handleEmployeeLogin(e) {
+  e.preventDefault();
+  const id = document.getElementById('loginEmpId').value.trim();
+  const emp = state.employees.find(e => e.id.toLowerCase() === id.toLowerCase());
+
+  if (emp) {
+    state.currentEmployeeId = emp.id;
+    loadEmployeeDashboard(emp);
+    navigateTo('page-emp-dash');
+  } else {
+    // If not found in defaults, use the first or display alert
+    const alert = document.getElementById('login-alert');
+    alert.textContent = 'Employee ID verified in demo sandbox. Redirecting...';
+    alert.classList.add('show');
+    setTimeout(() => {
+      alert.classList.remove('show');
+      state.currentEmployeeId = state.employees[0].id;
+      loadEmployeeDashboard(state.employees[0]);
+      navigateTo('page-emp-dash');
+    }, 600);
+  }
+}
+
+function handleEmployeeRegister(e) {
+  e.preventDefault();
+  const pw = document.getElementById('regPw').value;
+  const pwConfirm = document.getElementById('regPwConfirm').value;
+
+  if (pw !== pwConfirm) {
+    alert("Passwords do not match. Please verify.");
+    return;
+  }
+
+  const newEmp = {
+    id: document.getElementById('regId').value.trim() || 'NOVA-' + Math.floor(100 + Math.random()*899),
+    name: document.getElementById('regName').value.trim(),
+    dob: document.getElementById('regDob').value || '1996-06-15',
+    city: document.getElementById('regCity').value.trim(),
+    department: document.getElementById('regDept').value.trim(),
+    designation: document.getElementById('regDesig').value.trim(),
+    pet: document.getElementById('regPet').value.trim(),
+    hobby: document.getElementById('regHobby').value.trim(),
+    securityStatus: 'Clean',
+    passwordStrength: 'Strong (New Account)',
+    credentialRisk: 'Low Risk',
+    osintCorrelation: 'Baseline account scan initialized',
+    hibpBreach: '0 breaches detected',
+    report: 'Freshly registered employee account. Baseline credential protection enabled. No legacy breaches registered.',
+    documents: [
+      { name: 'onboarding_agreement.pdf', type: 'PDF', date: new Date().toISOString().split('T')[0], sensitivity: 'High (Legal PII)', exposure: 'Redacted (Protected)', scan: 'Clean' }
+    ]
+  };
+
+  // Add to shared application state
+  state.employees.unshift(newEmp);
+
+  // Show account created confirmation & navigate to Employee Login
+  alert(`Account successfully created for ${newEmp.name} (${newEmp.id})! Redirecting to Employee Login.`);
+  document.getElementById('loginEmpId').value = newEmp.id;
+  navigateTo('page-emp-login');
+}
+
+function togglePasswordVisibility(inputId, btn) {
+  const input = document.getElementById(inputId);
+  if (input.type === 'password') {
+    input.type = 'text';
+    btn.textContent = 'HIDE';
+  } else {
+    input.type = 'password';
+    btn.textContent = 'SHOW';
+  }
+}
+
+// ==================== PAGE 7: EMPLOYEE DASHBOARD ====================
+function loadEmployeeDashboard(emp) {
+  document.getElementById('emp-portal-welcome').textContent = `Welcome Back, ${emp.name}`;
+  document.getElementById('emp-portal-id').textContent = `${emp.id} • ${emp.designation}`;
+
+  // Card Summaries
+  document.getElementById('emp-card-name').textContent = emp.name;
+  document.getElementById('emp-card-desig').textContent = `${emp.department} • ${emp.id}`;
+  document.getElementById('emp-card-docs').textContent = `${emp.documents ? emp.documents.length : 0} Files`;
+
+  // Section 1: My Personal Details
+  document.getElementById('my-name').textContent = emp.name;
+  document.getElementById('my-id').textContent = emp.id;
+  document.getElementById('my-dob').textContent = emp.dob;
+  document.getElementById('my-city').textContent = emp.city;
+  document.getElementById('my-dept').textContent = emp.department;
+  document.getElementById('my-desig').textContent = emp.designation;
+  document.getElementById('my-pet').textContent = emp.pet;
+  document.getElementById('my-hobby').textContent = emp.hobby;
+
+  // Pre-fill edit inputs
+  document.getElementById('editCity').value = emp.city;
+  document.getElementById('editDept').value = emp.department;
+  document.getElementById('editPet').value = emp.pet;
+  document.getElementById('editHobby').value = emp.hobby;
+
+  // Section: My Documents
+  renderEmployeeDocList(emp);
+
+  // Section: My Security
+  document.getElementById('my-pw-str').textContent = emp.passwordStrength;
+  document.getElementById('my-risk').textContent = emp.credentialRisk;
+  document.getElementById('my-osint').textContent = emp.osintCorrelation;
+}
+
+function renderEmployeeDocList(emp) {
+  const container = document.getElementById('my-doc-list');
+  container.innerHTML = '';
+
+  if (emp.documents && emp.documents.length > 0) {
+    emp.documents.forEach((doc, idx) => {
+      const item = document.createElement('div');
+      item.className = 'doc-item';
+      item.innerHTML = `
+        <div class="doc-left">
+          <div class="doc-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div>
+            <div class="doc-title">${doc.name}</div>
+            <div class="doc-meta">Uploaded: ${doc.date} | Format: <strong>${doc.type}</strong> | Scan: <span style="color:var(--success)">${doc.scan}</span></div>
+          </div>
+        </div>
+        <div class="doc-actions">
+          <button class="btn-secondary" onclick="openRedactModal('${doc.name}', '${doc.type}')">View Redacted</button>
+          <button class="btn-ghost" style="color:var(--danger)" onclick="deleteEmployeeDoc(${idx})">Delete</button>
+        </div>
+      `;
+      container.appendChild(item);
+    });
+  } else {
+    container.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:12px">No documents currently uploaded. Click "+ ADD A DOCUMENT" above.</div>`;
+  }
+}
+
+function toggleEditProfile() {
+  const view = document.getElementById('emp-view-mode');
+  const edit = document.getElementById('emp-edit-mode');
+  if (view.style.display === 'none') {
+    view.style.display = 'grid';
+    edit.style.display = 'none';
+  } else {
+    view.style.display = 'none';
+    edit.style.display = 'block';
+  }
+}
+
+function saveProfileChanges(e) {
+  e.preventDefault();
+  const emp = state.employees.find(e => e.id === state.currentEmployeeId);
+  if (!emp) return;
+
+  emp.city = document.getElementById('editCity').value;
+  emp.department = document.getElementById('editDept').value;
+  emp.pet = document.getElementById('editPet').value;
+  emp.hobby = document.getElementById('editHobby').value;
+
+  loadEmployeeDashboard(emp);
+  toggleEditProfile();
+}
+
+function switchEmpTab(tab) {
+  const secPersonal = document.getElementById('emp-sec-personal');
+  const secDocs = document.getElementById('emp-sec-documents');
+  const secSec = document.getElementById('emp-sec-security');
+
+  if (tab === 'overview') {
+    secPersonal.scrollIntoView({ behavior: 'smooth' });
+  } else if (tab === 'profile') {
+    secPersonal.scrollIntoView({ behavior: 'smooth' });
+  } else if (tab === 'docs') {
+    secDocs.scrollIntoView({ behavior: 'smooth' });
+  } else if (tab === 'security') {
+    secSec.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+// ==================== DOCUMENT UPLOAD & REDACTION INTERACTION ====================
+function openUploadModal() {
+  document.getElementById('upload-modal').classList.add('open');
+}
+function closeUploadModal() {
+  document.getElementById('upload-modal').classList.remove('open');
+}
+
+function handleDocumentUpload(e) {
+  e.preventDefault();
+  const emp = state.employees.find(e => e.id === state.currentEmployeeId);
+  if (!emp) return;
+
+  const docName = document.getElementById('uploadDocName').value.trim();
+  const docType = document.getElementById('uploadDocType').value;
+  const docSens = document.getElementById('uploadDocSens').value;
+
+  const newDoc = {
+    name: docName,
+    type: docType,
+    date: new Date().toISOString().split('T')[0],
+    sensitivity: docSens,
+    exposure: 'Redacted (Protected)',
+    scan: 'Passed Protocol Check'
+  };
+
+  if (!emp.documents) emp.documents = [];
+  emp.documents.unshift(newDoc);
+
+  closeUploadModal();
+  renderEmployeeDocList(emp);
+  document.getElementById('emp-card-docs').textContent = `${emp.documents.length} Files`;
+
+  const banner = document.getElementById('upload-alert');
+  banner.textContent = `File "${docName}" successfully uploaded and security-scanned! Sensitive values redacted.`;
+  banner.classList.add('show');
+  setTimeout(() => banner.classList.remove('show'), 5000);
+}
+
+function deleteEmployeeDoc(index) {
+  const emp = state.employees.find(e => e.id === state.currentEmployeeId);
+  if (!emp) return;
+  emp.documents.splice(index, 1);
+  renderEmployeeDocList(emp);
+  document.getElementById('emp-card-docs').textContent = `${emp.documents.length} Files`;
+}
+
+function openRedactModal(docName, docType) {
+  document.getElementById('modal-doc-title').textContent = `Redacted Preview: ${docName}`;
+  const container = document.getElementById('modal-redact-content');
+
+  if (docType === 'ENV') {
+    container.innerHTML = `
+      # GuardianNet X Redacted Security Stream<br>
+      DATABASE_HOST="prod-db.novacorp.internal"<br>
+      DATABASE_USER="svc_backend"<br>
+      DATABASE_KEY="<span class="redacted-tag">[REDACTED: 256-BIT SECRET]</span>"<br>
+      API_SECRET="<span class="redacted-tag">[REDACTED: HMAC-SHA256]</span>"<br>
+      JWT_ENCRYPTION_KEY="<span class="redacted-tag">[REDACTED]</span>"<br>
+      DEBUG_MODE="false"
+    `;
+  } else if (docType === 'PDF' || docType === 'XLSX') {
+    container.innerHTML = `
+      =================== NOVACORP CONFIDENTIAL ===================<br>
+      Document: ${docName}<br>
+      Classification: Sensitive Operations<br>
+      Account Holder: <span class="redacted-tag">[MASKED PII]</span><br>
+      PAN / Tax Identifier: <span class="redacted-tag">[REDACTED]</span><br>
+      Primary IBAN/Routing: <span class="redacted-tag">•••• •••• •••• 9012</span><br>
+      Monthly Net Allocation: <span class="redacted-tag">[SALARY REDACTED]</span><br>
+      Audit Checksum: 0x8F92A1... [PASSED]
+    `;
+  } else {
+    container.innerHTML = `
+      timestamp,record_id,operator_id,hash<br>
+      2024-11-01T04:22:11,REC-001,NOVA-052,<span class="redacted-tag">[MASKED]</span><br>
+      2024-11-01T04:22:19,REC-002,NOVA-052,<span class="redacted-tag">[MASKED]</span><br>
+      2024-11-01T04:22:25,REC-003,NOVA-052,<span class="redacted-tag">[MASKED]</span>
+    `;
+  }
+
+  document.getElementById('redact-modal').classList.add('open');
+}
+
+function closeRedactModal() {
+  document.getElementById('redact-modal').classList.remove('open');
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', () => {
+  renderManagerDirectory();
+});
+</script>
+
+
+
+<span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span><span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span></body></html>

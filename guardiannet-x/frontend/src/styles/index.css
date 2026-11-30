@@ -1,0 +1,396 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html, body, #root {
+    margin: 0;
+    padding: 0;
+    background-color: #050914;
+    color: #e2e8f0;
+    min-height: 100vh;
+  }
+  body {
+    overscroll-behavior: none;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080f1e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+}
+
+/* Sci-Fi HUD Corner Brackets */
+.hud-corner-tl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #22d3ee;
+  border-left: 2px solid #22d3ee;
+  pointer-events: none;
+  z-index: 20;
+}
+.hud-corner-tr {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #22d3ee;
+  border-right: 2px solid #22d3ee;
+  pointer-events: none;
+  z-index: 20;
+}
+.hud-corner-bl {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid #22d3ee;
+  border-left: 2px solid #22d3ee;
+  pointer-events: none;
+  z-index: 20;
+}
+.hud-corner-br {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid #22d3ee;
+  border-right: 2px solid #22d3ee;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Red / Danger HUD Corner Brackets */
+.hud-corner-red-tl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #fb7185;
+  border-left: 2px solid #fb7185;
+  pointer-events: none;
+  z-index: 20;
+}
+.hud-corner-red-tr {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #fb7185;
+  border-right: 2px solid #fb7185;
+  pointer-events: none;
+  z-index: 20;
+}
+.hud-corner-red-bl {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid #fb7185;
+  border-left: 2px solid #fb7185;
+  pointer-events: none;
+  z-index: 20;
+}
+.hud-corner-red-br {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid #fb7185;
+  border-right: 2px solid #fb7185;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Cyber Laser Attack Vector Animations */
+@keyframes attackDashPulse {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+@keyframes attackDashAmber {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes laserGlowPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(251, 113, 133, 0.7)) drop-shadow(0 0 8px rgba(251, 113, 133, 0.4));
+    opacity: 0.9;
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(251, 113, 133, 1)) drop-shadow(0 0 20px rgba(251, 113, 133, 0.7));
+    opacity: 1;
+  }
+}
+@keyframes badgeBeaconGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(251, 113, 133, 0.4);
+    border-color: rgba(251, 113, 133, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(251, 113, 133, 0.85), inset 0 0 6px rgba(251, 113, 133, 0.3);
+    border-color: rgba(251, 113, 133, 1);
+  }
+}
+@keyframes badgeAmberGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.35);
+    border-color: rgba(251, 191, 36, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.8), inset 0 0 6px rgba(251, 191, 36, 0.3);
+    border-color: rgba(251, 191, 36, 1);
+  }
+}
+
+.anim-attack-rose {
+  stroke-dasharray: 8 10;
+  animation: attackDashPulse 1.4s linear infinite;
+}
+.anim-attack-amber {
+  stroke-dasharray: 6 8;
+  animation: attackDashAmber 1.6s linear infinite;
+}
+.anim-laser-glow {
+  animation: laserGlowPulse 2s ease-in-out infinite;
+}
+.anim-badge-rose {
+  animation: badgeBeaconGlow 2s ease-in-out infinite;
+}
+.anim-badge-amber {
+  animation: badgeAmberGlow 2.2s ease-in-out infinite;
+}
+
+/* =========================================================================
+   Opening Page: Guardian Blue + White Cyber Shield Animations & Styles
+   ========================================================================= */
+@keyframes shieldenter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -47%) scale(0.88);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes shieldfloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(0, -8px) scale(1.012);
+  }
+}
+
+@keyframes halopulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+}
+
+@keyframes ringpulse {
+  0%, 100% {
+    opacity: 0.42;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+}
+
+@keyframes ringrotate {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes brandreveal {
+  from {
+    opacity: 0;
+    transform: translateY(17px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes load {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(310%);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes gridshift {
+  to {
+    background-position: 62px 62px;
+  }
+}
+
+.opening-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.22;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(50, 177, 245, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(50, 177, 245, 0.12) 1px, transparent 1px);
+  background-size: 62px 62px;
+  mask-image: radial-gradient(ellipse at center, #000 4%, transparent 78%);
+  animation: gridshift 30s linear infinite;
+}
+
+.opening-scan {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.25;
+  background: linear-gradient(180deg, transparent 0%, rgba(35, 191, 255, 0.15) 49%, transparent 51%);
+  height: 100%;
+  animation: scan 7s linear infinite;
+}
+
+.opening-halo {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 44%;
+  width: min(80vh, 82vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 166, 255, 0.22), rgba(0, 111, 215, 0.08) 46%, transparent 72%);
+  filter: blur(20px);
+  animation: halopulse 5s ease-in-out infinite;
+}
+
+.opening-shield-wrap {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 43%;
+  width: min(88vh, 83vw);
+  height: min(88vh, 83vw);
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: shieldenter 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.opening-shield {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 24px rgba(25, 177, 255, 0.4)) drop-shadow(0 0 60px rgba(0, 107, 255, 0.2));
+  animation: shieldfloat 7s ease-in-out infinite;
+}
+
+.opening-ring {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 43%;
+  width: min(76vh, 78vw);
+  height: min(76vh, 78vw);
+  border: 1px solid rgba(62, 197, 255, 0.22);
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: inset 0 0 35px rgba(0, 136, 255, 0.04), 0 0 30px rgba(0, 145, 255, 0.04);
+  animation: ringpulse 5s ease-in-out infinite;
+}
+
+.opening-ring-inner {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 43%;
+  width: min(61vh, 62vw);
+  height: min(61vh, 62vw);
+  border: 1px dashed rgba(62, 197, 255, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: ringrotate 48s linear infinite;
+}
+
+.opening-underline {
+  width: clamp(160px, 22vw, 240px);
+  height: 2px;
+  margin: 18px auto 0;
+  background: rgba(65, 190, 240, 0.18);
+  overflow: hidden;
+  position: relative;
+}
+
+.opening-underline::after {
+  content: "";
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #42e4ff, transparent);
+  box-shadow: 0 0 14px 2px #42e4ff;
+  animation: load 2.3s ease-in-out infinite;
+}

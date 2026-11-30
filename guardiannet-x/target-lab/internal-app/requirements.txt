@@ -1,0 +1,12 @@
+# Intentionally outdated versions with known CVEs for Trivy detection.
+# Pins are mutually compatible (Jinja2<3, Werkzeug<2, markupsafe<2.1)
+Flask==1.1.2
+Werkzeug==1.0.1
+Jinja2==2.11.3
+itsdangerous==1.1.0
+click==7.1.2
+markupsafe==2.0.1
+PyJWT==1.7.1
+psycopg2-binary==2.8.6
+urllib3==1.25.8
+requests==2.22.0

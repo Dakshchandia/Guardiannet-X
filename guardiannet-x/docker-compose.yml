@@ -1,0 +1,215 @@
+# ============================================================
+# GuardianNet X — Full Stack Docker Compose
+#
+# Networks
+#   mgmt_net      172.30.0.0/24  — platform services (dynamic IPs)
+#   dmz_net       172.28.1.0/24  — internet-facing zone
+#   internal_net  172.28.2.0/24  — internal zone (internal: true)
+#
+# NOTE: mgmt_net uses 172.30.0.0/24 to avoid clashing with
+#       WSL2 (172.17-29.x) or Docker default bridge (172.17.x).
+# ============================================================
+
+networks:
+  mgmt_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+  dmz_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.1.0/24
+
+  internal_net:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.28.2.0/24
+
+services:
+
+  # ── Platform: PostgreSQL ──────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: guardiannet-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER:             ${POSTGRES_USER:-guardian}
+      POSTGRES_PASSWORD:         ${POSTGRES_PASSWORD:-guardian_secret}
+      POSTGRES_DB:               ${POSTGRES_DB:-guardiannet}
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - mgmt_net
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U ${POSTGRES_USER:-guardian}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Platform: Neo4j ───────────────────────────────────────
+  neo4j:
+    image: neo4j:5-community
+    container_name: guardiannet-neo4j
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: ${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:-guardian_neo4j}
+    volumes:
+      - neo4j_data:/data
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    networks:
+      - mgmt_net
+    healthcheck:
+      test: ["CMD-SHELL","wget -q --spider http://localhost:7474 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
+  # ── Backend (scanner engine + FastAPI) ───────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: guardiannet-backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-guardian}:${POSTGRES_PASSWORD:-guardian_secret}@postgres:5432/${POSTGRES_DB:-guardiannet}
+      NEO4J_URI:    bolt://neo4j:7687
+      NEO4J_USER:   ${NEO4J_USER:-neo4j}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-guardian_neo4j}
+      TARGET_SUBNETS: "172.28.1.0/24,172.28.2.0/24"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    ports:
+      - "8000:8000"
+    networks:
+      # No static IPs for platform network — Docker assigns dynamically
+      - mgmt_net
+      - dmz_net
+      - internal_net
+    depends_on:
+      postgres:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL","curl -sf http://localhost:8000/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  # ── Frontend (React SOC Dashboard) ───────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: guardiannet-frontend
+    restart: unless-stopped
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    ports:
+      - "5173:5173"
+    networks:
+      - mgmt_net
+    depends_on:
+      - backend
+
+  # ── External Company Portal: NovaCorp Employee Hub ──────
+  company-portal:
+    build:
+      context: ./company-portal
+      dockerfile: Dockerfile
+    container_name: novacorp-company-portal
+    restart: unless-stopped
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    networks:
+      - mgmt_net
+    depends_on:
+      - backend
+
+  # ── Target Lab Tier 1: exposed-web ───────────────────────
+  # Role: ENTRY_POINT | Criticality: 6 | Zone: DMZ
+  # Fixed IPs so nmap always finds them at the same address
+  exposed-web:
+    build:
+      context: ./target-lab/exposed-web
+      dockerfile: Dockerfile
+    container_name: exposed-web
+    restart: unless-stopped
+    environment:
+      INTERNAL_API_URL: http://internal-app:5000
+    ports:
+      - "18080:8080"
+    networks:
+      dmz_net:
+        ipv4_address: 172.28.1.10
+      internal_net:
+        ipv4_address: 172.28.2.10
+    labels:
+      guardiannet.managed:       "true"
+      guardiannet.role:          "ENTRY_POINT"
+      guardiannet.criticality:   "6"
+      guardiannet.zone:          "DMZ"
+      guardiannet.trust_targets: "internal-app"
+
+  # ── Target Lab Tier 2: internal-app ──────────────────────
+  # Role: PIVOT_SERVER | Criticality: 8 | Zone: INTERNAL_APP
+  internal-app:
+    build:
+      context: ./target-lab/internal-app
+      dockerfile: Dockerfile
+    container_name: internal-app
+    restart: unless-stopped
+    networks:
+      internal_net:
+        ipv4_address: 172.28.2.20
+    depends_on:
+      - critical-db
+    labels:
+      guardiannet.managed:       "true"
+      guardiannet.role:          "PIVOT_SERVER"
+      guardiannet.criticality:   "8"
+      guardiannet.zone:          "INTERNAL_APP"
+      guardiannet.trust_targets: "critical-db"
+
+  # ── Target Lab Tier 3: critical-db ───────────────────────
+  # Role: CRITICAL_ASSET | Criticality: 10 | Zone: CROWN_JEWEL_DB
+  critical-db:
+    build:
+      context: ./target-lab/critical-db
+      dockerfile: Dockerfile
+    container_name: critical-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER:     vault_admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB:       enterprise_vault
+    networks:
+      internal_net:
+        ipv4_address: 172.28.2.30
+    volumes:
+      - critical_db_data:/var/lib/postgresql/data
+    labels:
+      guardiannet.managed:     "true"
+      guardiannet.role:        "CRITICAL_ASSET"
+      guardiannet.criticality: "10"
+      guardiannet.zone:        "CROWN_JEWEL_DB"
+
+volumes:
+  postgres_data:
+  neo4j_data:
+  critical_db_data:
